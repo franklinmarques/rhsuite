@@ -1,0 +1,54 @@
+Arquivo "Modulo_Task-List_-_V12.pdf" copiado com sucesso.
+O nome do arquivo em "abcbr304_processos.arquivo_processo_2" não existe.
+O nome do arquivo em "abcbr304_processos.arquivo_documentacao_1" não existe.
+O nome do arquivo em "abcbr304_processos.arquivo_documentacao_2" não existe.
+O nome do arquivo em "arquivos_temp.arquivo" não existe.
+O nome do arquivo em "atividades_scheduler.documento_1" não existe.
+O nome do arquivo em "atividades_scheduler.documento_2" não existe.
+O nome do arquivo em "atividades_scheduler.documento_3" não existe.
+O nome do arquivo em "candidatos.arquivo_curriculo" não existe.
+O nome do arquivo em "candidatos.foto" não existe.
+O arquivo "/Users/franklinmarques/Sites/ame/arquivos/documentos/colaborador/fundamentacao-conceitual-venda-consultiva-4.pdf" não foi encontrado.
+O arquivo "/Users/franklinmarques/Sites/ame/arquivos/documentos/organizacao/levantamento-e-mapeamento-de-processos-ame-012_revisao-b.pdf" não foi encontrado.
+Arquivo "TERMO_DE_USO.pdf" copiado com sucesso.
+O nome do arquivo em "ead_clientes.foto" não existe.
+Arquivo "FOTO_lu_site2.jpg" copiado com sucesso.
+Arquivo "branding4.jpg" copiado com sucesso.
+O nome do arquivo em "ead_cursos_paginas.arquivo_video" não existe.
+O nome do arquivo em "ead_cursos_paginas.audio" não existe.
+O nome do arquivo em "ead_cursos_paginas.pdf" não existe.
+O nome do arquivo em "ead_cursos_paginas.video" não existe.
+O nome do arquivo em "ei_alocados_aprovacoes.arquivo_medicao" não existe.
+Arquivo "Assinatura-Email1.jpg" copiado com sucesso.
+Arquivo "assinatura-mhf4.jpg" copiado com sucesso.
+Arquivo "assinatura-mhf4.jpg" copiado com sucesso.
+O nome do arquivo em "ei_pagamentos_prestadores.arquivo_nota_fiscal_mes1" não existe.
+O nome do arquivo em "ei_pagamentos_prestadores.arquivo_nota_fiscal_mes2" não existe.
+O nome do arquivo em "ei_pagamentos_prestadores.arquivo_nota_fiscal_mes3" não existe.
+O nome do arquivo em "ei_pagamentos_prestadores.arquivo_nota_fiscal_mes4" não existe.
+O nome do arquivo em "ei_pagamentos_prestadores.arquivo_nota_fiscal_mes5" não existe.
+O nome do arquivo em "ei_pagamentos_prestadores.arquivo_nota_fiscal_mes6" não existe.
+O nome do arquivo em "ei_pagamentos_prestadores.arquivo_nota_fiscal_mes7" não existe.
+O nome do arquivo em "ei_pagamentos_prestadores.arquivo_nota_fiscal_sub" não existe.
+O nome do arquivo em "facilities_ordens_servico.arquivo" não existe.
+Arquivo "CRLV-Jimny.pdf" copiado com sucesso.
+O nome do arquivo em "icom_contratos.arquivo" não existe.
+O nome do arquivo em "icom_propostas.arquivo" não existe.
+O nome do arquivo em "icom_sp_comunicados.arquivo" não existe.
+O nome do arquivo em "icom_sp_ead.arquivo_pdf" não existe.
+Arquivo "Treinamento_SAMU_SP_(1)1.mp4" copiado com sucesso.
+Arquivo "Computer_Keyboard_-_3174.mp4" copiado com sucesso.
+Arquivo "Manual_Homeoffie_ICOM.pdf" copiado com sucesso.
+O nome do arquivo em "icom_sp_lembretes.arquivo_video" não existe.
+Arquivo "ICOM_NEWS_-_AGOSTO.pdf" copiado com sucesso.
+O arquivo "/Users/franklinmarques/Sites/ame/arquivos/icom/pdf/SCRIPT_CIL-SMPED_-_CATE19.pdf" não foi encontrado.
+O arquivo "/Users/franklinmarques/Sites/ame/arquivos/icom/videos/CIL-SP_GIF.mp4" não foi encontrado.
+O nome do arquivo em "mensagens_enviadas.anexo" não existe.
+O nome do arquivo em "mensagens_recebidas.anexo" não existe.
+Arquivo "Laudo-_Bruno.pdf" copiado com sucesso.
+O nome do arquivo em "recrutamento_usuarios.arquivo_curriculo" não existe.
+O nome do arquivo em "recrutamento_usuarios.arquivo_laudo_medico" não existe.
+O arquivo "/Users/franklinmarques/Sites/ame/imagens/usuarios/avatar.jpg" não foi encontrado.
+O nome do arquivo em "requisicoes_pessoal_documentos.nome_arquivo" não existe.
+O nome do arquivo em "usuarios.assinatura_digital" não existe.
+Arquivo "2013-01-19_01.38_.19_.jpg" copiado com sucesso.

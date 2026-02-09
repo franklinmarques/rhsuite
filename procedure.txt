@@ -1,0 +1,32 @@
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getAllUsers`()
+    DETERMINISTIC
+    COMMENT 'test'
+BEGIN
+    DECLARE qStr TEXT DEFAULT '';
+    DECLARE cursor_VAL VARCHAR(255) DEFAULT '';
+    DECLARE done INTEGER DEFAULT 0;
+    DECLARE cursor_i CURSOR FOR SELECT DISTINCT (table_schema) FROM information_schema.tables WHERE table_name = 'usuarios' AND (table_schema COLLATE utf8_unicode_ci) IN (SELECT CONCAT('abcbr304', IF(url IS NULL, '', CONCAT('_', url))) FROM abcbr304.empresas);
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+
+    OPEN cursor_i;
+    read_loop: LOOP
+        FETCH cursor_i INTO cursor_VAL;
+        IF done = 1 THEN
+        LEAVE read_loop;
+        END IF;
+        IF qStr != '' THEN
+            SET qStr = CONCAT(qStr, ' UNION ALL ');
+        END IF;
+        SET qStr = CONCAT(qStr, ' SELECT nome, email, senha, ativo, email_verificado_em, "', cursor_VAL ,'" AS db_tenant FROM ', cursor_VAL, '.usuarios');
+    END LOOP;
+    CLOSE cursor_i;
+
+     SET @qStr = CONCAT('CREATE OR REPLACE VIEW auths AS ', qStr);
+
+    PREPARE stmt FROM @qStr;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+    SET @qStr = NULL;
+END$$
+DELIMITER ;
