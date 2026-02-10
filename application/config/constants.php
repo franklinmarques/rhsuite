@@ -87,22 +87,14 @@ defined('EXIT__AUTO_MAX')      OR define('EXIT__AUTO_MAX', 125); // highest auto
 
 /*
 |--------------------------------------------------------------------------
-| Status de usuário
+| Localização de usuário
 |--------------------------------------------------------------------------
 |
-| Índices de status utilizados na aplicação
+| Índices de localização utilizados na aplicação
 |
 */
-
-/**
- * @var int "SP"
- */
-defined('ESTADO_DEFAULT') or define('ESTADO_DEFAULT', 35);
-
-/**
- * @var int "São Paulo"
- */
-defined('CIDADE_DEFAULT') or define('CIDADE_DEFAULT', 3550308);
+defined('ESTADO_DEFAULT') or define('ESTADO_DEFAULT', 35); 		// SP
+defined('CIDADE_DEFAULT') or define('CIDADE_DEFAULT', 3550308); 	// São Paulo
 
 /*
 |--------------------------------------------------------------------------

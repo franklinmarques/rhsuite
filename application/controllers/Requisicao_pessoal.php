@@ -333,6 +333,7 @@ class Requisicao_pessoal extends MY_Controller
 		}
 
 		$niveisAcessoRequisitante = [
+			NIVEL_ACESSO_ADMINISTRADOR,
 			NIVEL_ACESSO_SELECIONADOR,
 			NIVEL_ACESSO_PRESIDENTE,
 			NIVEL_ACESSO_GERENTE,
@@ -352,7 +353,7 @@ class Requisicao_pessoal extends MY_Controller
 			->where_in('a.tipo', ['funcionario', 'selecionador'])
 			->where_in('a.nivel_acesso', $niveisAcessoRequisitante);
 		if ($tipo == 'funcionario') {
-			$qb->where('a.id', $id);
+			$qb->where_in('a.id', [$id, $requisitanteInterno, $requisitanteExterno]);
 		} else {
 			if ($idDepto) {
 				$qb->where('b.id', $idDepto);
@@ -360,6 +361,7 @@ class Requisicao_pessoal extends MY_Controller
 			$filtro['requisitantes'] = ['' => 'selecione...'];
 		}
 		$requisitantes = $qb
+			->group_by('a.id')
 			->order_by('a.nome', 'asc')
 			->get('usuarios a')
 			->result();

@@ -20,7 +20,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | development and MUST NOT be used in production!
 |
 | If you need to allow multiple domains, remember that this file is still
-| a PHP script and you can easily do that on your own.
+| a PHP script, and you can easily do that on your own.
 |
 */
 if ($_SERVER['HTTP_HOST'] === 'ame:8890') {
