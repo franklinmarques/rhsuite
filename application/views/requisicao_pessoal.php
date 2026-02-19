@@ -204,15 +204,15 @@
 								<!--                                    --><?php //if ($usuario['depto'] == 'Gestão de Pessoas'): ?>
 								<div class="row form-group">
 									<label class="control-label col-md-2">Selecionador(a)</label>
-									<div class="col-md-6">
+									<div class="col-md-9">
 										<select name="selecionador" class="form-control">
 											<option value="">selecione...</option>
 										</select>
 									</div>
-									<label class="control-label col-md-1">SPA</label>
+									<!--<label class="control-label col-md-1">SPA</label>
 									<div class="col-md-2">
 										<input name="spa" class="form-control" type="number" size="6">
-									</div>
+									</div>-->
 								</div>
 
 								<!--                                    --><?php //endif; ?>
@@ -230,7 +230,7 @@
 											class="text-danger">*</span></label>
 									<div class="col-md-2">
 										<input name="data_abertura" placeholder="dd/mm/aaaa"
-											   class="form-control text-center data gestao_pessoas" type="text">
+											   class="form-control text-center data" type="text">
 									</div>
 									<div class="col-md-3">
 										<div class="checkbox">
@@ -362,30 +362,43 @@
 								<hr>
 								<h5><strong>Dados do contrato e centro de custo</strong></h5>
 								<div class="row form-group">
-									<label class="control-label col-md-2">N&ordm; contrato</label>
+									<!--<label class="control-label col-md-2">N&ordm; contrato</label>
 									<div class="col-md-3">
 										<input name="numero_contrato" placeholder="Número do contrato"
 											   class="form-control" type="text">
-									</div>
-									<label class="control-label col-md-3">Regime contratação <span
+									</div>-->
+									<label class="control-label col-md-2">Regime contratação <span
 											class="text-danger">*</span></label>
-									<div class="col-md-3">
+									<div class="col-md-2">
 										<?= form_dropdown('regime_contratacao', $regimes_contratacao, '1', 'class="form-control"') ?>
 									</div>
+									<!--</div>
+									<div class="row form-group">-->
 								</div>
 								<div class="row form-group">
-									<label class="control-label col-md-2">Centro de custo <span
-											class="text-danger">*</span></label>
-									<div class="col-md-3">
-										<input name="centro_custo" placeholder="Centro de custo"
-											   class="form-control" type="text">
-										<span class="text-primary">Nome/número</span>
+									<label class="control-label col-md-2" for="centro_custo">Centro de custo</label>
+									<div class="col-md-9">
+										<div class="row">
+											<div class="col-sm-4">
+												<input name="centro_custo" id="centro_custo" class="form-control">
+											</div>
+											<label class="control-label text-danger text-nowrap col-md-3"
+												   for="centro_custo">SELECIONE CENTRO DE CUSTO</label>
+											<div class="col-sm-5">
+												<?= form_dropdown('', $centros_custo, '', 'id="centros_custo" class="form-control"') ?>
+											</div>
+										</div>
+										<span class="text-danger">
+											<strong>Caso não exista o centro de custo que deseja, favor enviar e-mail para <a
+													href="mailto:dp@ame-sp.org.br"><u>dp@ame-sp.org.br</u></a></strong>
+										</span>
 									</div>
 								</div>
 								<hr>
 								<h5><strong>Dados da vaga</strong></h5>
 								<div class="row form-group">
-									<label class="control-label col-md-2">Cargo</label>
+									<label class="control-label col-md-2">Cargo <span
+											class="text-danger">*</span></label>
 									<div class="col-md-9 cargo" id="cargo_externo">
 										<input name="cargo_externo" class="form-control" type="text"
 											   placeholder="Digite o nome do cargo (externo)">
@@ -395,7 +408,8 @@
 									</div>
 								</div>
 								<div class="row form-group">
-									<label class="control-label col-md-2">Função</label>
+									<label class="control-label col-md-2">Função <span
+											class="text-danger">*</span></label>
 									<div class="col-md-9 funcao" id="funcao_externa">
 										<input name="funcao_externa" class="form-control" type="text"
 											   placeholder="Digite o nome da função (externa)">
@@ -404,7 +418,15 @@
 										<?= form_dropdown('id_funcao', $funcoes, '', 'class="form-control"'); ?>
 									</div>
 								</div>
-								<div class="row form-group cargo_funcao_alternativo">
+								<div class="row form-group">
+									<div class="col-md-9 col-md-offset-2">
+										<label class="text-danger">
+											<strong>Caso não exista cadastrado o Cargo e Função da vaga que deseja,
+												favor enviar e-mail para <a href="mailto:dp@ame-sp.org.br"><u>dp@ame-sp.org.br</u></a></strong>
+										</label>
+									</div>
+								</div>
+								<!--<div class="row form-group cargo_funcao_alternativo">
 									<label class="control-label col-md-2">Cargo/Função</label>
 									<div class="col-md-9 funcao">
 										<input name="cargo_funcao_alternativo" class="form-control" type="text"
@@ -412,7 +434,7 @@
 										<p class="text-danger"><strong>Utilize o campo acima caso a requisição se
 												tratar de um novo Cargo/Função não cadastrado.</strong></p>
 									</div>
-								</div>
+								</div>-->
 								<div class="row form-group">
 									<label class="control-label col-md-2">Quantidade de vagas <span
 											class="text-danger">*</span></label>
@@ -593,10 +615,16 @@
 													   class="beneficio"> Vale refeição
 											</label>
 										</div>
-										<div class="checkbox">
+										<!--<div class="checkbox">
 											<label>
 												<input type="checkbox" name="cesta_basica" value="1"
 													   class="beneficio"> Cesta básica
+											</label>
+										</div>-->
+										<div class="checkbox">
+											<label>
+												<input type="checkbox" name="seguro_vida" value="1" class="beneficio">
+												Seguro de vida
 											</label>
 										</div>
 										<div class="checkbox">
@@ -689,6 +717,18 @@
 													</div>
 												</div>
 												<div class="row" style="margin-bottom: 15px;">
+													<label class="control-label col-md-3">Seguro de vida</label>
+													<div class="col-lg-3">
+														<div class="input-group">
+                                                            <span class="input-group-addon"
+																  id="basic-addon-cb">R$</span>
+															<input name="valor_seguro_vida" type="text"
+																   class="form-control valor_beneficio"
+																   aria-describedby="basic-addon-cb">
+														</div>
+													</div>
+												</div>
+												<!--<div class="row" style="margin-bottom: 15px;">
 													<label class="control-label col-md-3">Cesta básica</label>
 													<div class="col-lg-3">
 														<div class="input-group">
@@ -699,7 +739,7 @@
 																   aria-describedby="basic-addon-cb">
 														</div>
 													</div>
-												</div>
+												</div>-->
 											</div>
 										</div>
 									</div>
@@ -716,11 +756,13 @@
 									</div>
 								</div>
 								<div class="row form-group">
-									<label class="control-label col-md-2">Estado</label>
+									<label class="control-label col-md-2">Estado <span
+											class="text-danger">*</span></label>
 									<div class="col-md-2">
 										<?= form_dropdown('id_estado', $estados, '', 'class="form-control" onchange="filtrarCidades();"'); ?>
 									</div>
-									<label class="control-label col-md-1">Município</label>
+									<label class="control-label col-md-1">Município <span
+											class="text-danger">*</span></label>
 									<div class="col-md-6">
 										<select name="id_municipio" class="form-control">
 											<option value="">selecione...</option>
@@ -728,8 +770,7 @@
 									</div>
 								</div>
 								<div class="row form-group">
-									<label class="control-label col-md-2">Descrição município<span
-											class="text-danger">*</span></label>
+									<label class="control-label col-md-2">Descrição município</label>
 									<div class="col-md-9">
 										<input name="municipio" class="form-control" type="text"
 											   placeholder="Digite o nome do município">
@@ -764,7 +805,7 @@
 								</div>
 								<div class="row form-group">
 									<label class="control-label col-md-2">Exames necessários</label>
-									<div class="col-md-5">
+									<div class="col-md-4">
 										<label class="checkbox-inline">
 											<input type="checkbox" name="exame_clinico" value="1"> Clínico
 										</label>
@@ -775,24 +816,27 @@
 											<input type="checkbox" name="laudo_cotas" value="1"> Laudo de cotas
 										</label>
 									</div>
+									<div class="col-md-5">
+										<button type="button" id="btnBuscarInformacoes" onclick="buscarInformacoes()"
+												class="btn btn-info">Buscar informações
+										</button>
+									</div>
 								</div>
-								<div class="row form-group">
+								<!--<div class="row form-group">
 									<label class="control-label col-md-2">Outros exames</label>
 									<div class="col-md-9">
 										<input name="exame_outros" class="form-control" type="text">
 									</div>
-								</div>
+								</div>-->
 								<div class="row form-group">
-									<label class="control-label col-md-3">Perfil geral<span
-											class="text-danger"> *</span></label>
+									<label class="control-label col-md-3">Perfil geral</label>
 									<div class="col-md-8">
                                             <textarea name="perfil_geral" class="form-control"
 													  cols="2"></textarea>
 									</div>
 								</div>
 								<div class="row form-group">
-									<label class="control-label col-md-3">Competências técnicas necessárias<span
-											class="text-danger"> *</span></label>
+									<label class="control-label col-md-3">Competências técnicas necessárias</label>
 									<div class="col-md-8">
                                             <textarea name="competencias_tecnicas" class="form-control"
 													  cols="2"></textarea>
@@ -800,16 +844,14 @@
 								</div>
 								<div class="row form-group">
 									<label class="control-label col-md-3">Competências comportamentais
-										necessárias<span
-											class="text-danger"> *</span></label>
+										necessárias</label>
 									<div class="col-md-8">
                                             <textarea name="competencias_comportamentais" class="form-control"
 													  cols="2"></textarea>
 									</div>
 								</div>
 								<div class="row form-group">
-									<label class="control-label col-md-3">Atividades e Responsabilidades associadas
-										ao cargo-função <span class="text-danger">*</span></label>
+									<label class="control-label col-md-3">Formação e Escolaridade</label>
 									<div class="col-md-8">
                                             <textarea name="atividades_associadas" class="form-control"
 													  cols="2"></textarea>
@@ -985,7 +1027,7 @@
 
 <?php require_once 'end_js.php'; ?>
 
-<link href="<?= base_url('assets/datatables/css/dataTables.bootstrap.css') ?>" rel="stylesheet">
+<link rel="stylesheet" href="<?= base_url('assets/datatables/css/dataTables.bootstrap.css') ?>">
 
 <script>
 	$(document).ready(function () {
@@ -1114,7 +1156,8 @@
 				},
 				{
 					'createdCell': function (td, cellData, rowData, row, col) {
-						if ((rowData[7] === 'Aguardando aprovação' || rowData[7] === 'Pendências na RP') && rowData[20] === 'A' && rowData[21] === null) {
+						// if ((rowData[7] === 'Aguardando aprovação' || rowData[7] === 'Pendências na RP') && rowData[20] === 'A' && rowData[21] === null) {
+						if ((rowData[7] === 'Aguardando aprovação' || rowData[7] === 'Pendências na RP') && rowData[20] === 'A') {
 							$(td).css({'background-color': '#f00', 'color': '#fff'});
 						}
 					},
@@ -1202,7 +1245,8 @@
 			$('#interno, #cargo_interno, #funcao_interna, .cargo_funcao_alternativo').show();
 			// $('.estrutura, [name="justificativa_contratacao"]').prop('disabled', false);
 		} else if (this.value === 'E') {
-			$('[name="requisitante_interno"], [name="cargo_interno"], [name="funcao_interna"], [name="cargo_funcao_alternativo"]').val('');
+			$('[name="requisitante_interno"], [name="cargo_interno"], [name="funcao_interna"]').val('');
+			// $('[name="requisitante_interno"], [name="cargo_interno"], [name="funcao_interna"], [name="cargo_funcao_alternativo"]').val('');
 			$('#interno, #cargo_interno, #funcao_interna, .cargo_funcao_alternativo').hide();
 			$('#externo, #cargo_externo, #funcao_externa').show();
 			// $('.estrutura, [name="justificativa_contratacao"]').val('').prop('disabled', true);
@@ -1214,9 +1258,12 @@
 		const data_abertura = moment($('[name="data_abertura"]').val(), 'DD/MM/YYYY');
 		const data_fechamento = moment($('[name="data_fechamento"]').val(), 'DD/MM/YYYY');
 		const data_cancelamento = moment($('[name="data_cancelamento"]').val(), 'DD/MM/YYYY');
-		var data_final = data_cancelamento.isValid() ? data_cancelamento : data_fechamento;
+		const data_final = data_cancelamento.isValid() ? data_cancelamento : data_fechamento;
 
 		$('#dias_ativos').val(data_final.isValid() ? data_final.diff(data_abertura, 'days') : '');
+		if (this.name === 'data_abertura') {
+			$('#previsao_inicio').val(data_abertura.add(15, 'days').format('DD/MM/YYYY'));
+		}
 	});
 
 
@@ -1235,6 +1282,10 @@
 				break;
 			default:
 		}
+
+		$('#centros_custo').on('change', function () {
+			$('#centro_custo').val(this.value);
+		})
 
 		$('#form [name="data_processo_seletivo"]').prop('readonly', false);
 		// $('#form [name="data_fechamento"]').prop('disabled', this.value !== 'F');
@@ -1309,6 +1360,10 @@
 
 	$('[name="id_cargo"]').on('change', function () {
 		atualizarFuncao();
+	});
+
+	$('[name="id_funcao"]').on('change', function () {
+		buscarInformacoes();
 	});
 
 
@@ -1499,6 +1554,7 @@
 			'success': function (json) {
 				$('[name="id"]').val(json.id);
 				$('[name="data_abertura"]').val(json.data_abertura);
+				$('[name="previsao_inicio"]').val(moment(json.data_abertura, 'DD/MM/YYYY').add(15, 'days').format('DD/MM/YYYY'));
 				$('[name="departamento_informacoes"]').val(json.departamento_informacoes);
 
 				$('#externo, #cargo_externo, #funcao_externa').hide();
@@ -1551,10 +1607,10 @@
 
 				$('[name="selecionador"], [name="spa"]').prop('disabled', false);
 				$.each(data, function (key, value) {
-					if ($('[name="' + key + '"]').is(':checkbox') === false) {
-						$('[name="' + key + '"]').val(value);
+					if ($('#form [name="' + key + '"]').is(':checkbox') === false) {
+						$('#form [name="' + key + '"]').val(value);
 					} else {
-						$('[name="' + key + '"]').prop('checked', value === '1');
+						$('#form [name="' + key + '"]').prop('checked', value === '1');
 					}
 				});
 
@@ -1600,6 +1656,33 @@
 				}
 
 				$('#modal_form').modal('show');
+			},
+			'error': function (jqXHR, textStatus, errorThrown) {
+				alert('Error get data from ajax');
+			}
+		});
+	}
+
+
+	function buscarInformacoes() {
+		$.ajax({
+			'url': '<?= site_url('requisicao_pessoal/ajax_informacoes') ?>',
+			'type': 'GET',
+			'dataType': 'json',
+			'data': {
+				'id_cargo': $('#form [name="id_cargo"]').val(),
+				'id_funcao': $('#form [name="id_funcao"]').val()
+			},
+			'success': function (json) {
+				if (json.erro) {
+					alert(json.erro);
+					return false;
+				}
+
+				$('#form [name="perfil_geral"]').val(json.sumario);
+				$('#form [name="competencias_tecnicas"]').val(json.competencias_tecnicas);
+				$('#form [name="competencias_comportamentais"]').val(json.competencias_comportamentais);
+				$('#form [name="atividades_associadas"]').val(json.formacao_experiencia);
 			},
 			'error': function (jqXHR, textStatus, errorThrown) {
 				alert('Error get data from ajax');

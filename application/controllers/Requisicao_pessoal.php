@@ -82,6 +82,13 @@ class Requisicao_pessoal extends MY_Controller
 
 		$this->load->model('requisicao_pessoal_model', 'RequisicaoPessoalModel');
 
+		$centrosCusto = $this->db
+			->select("CONCAT(codigo, ' - ', descricao) AS descricao", false)
+			->where('id_empresa', $empresa)
+			->order_by('codigo', 'ASC')
+			->get('empresa_centros_custo')
+			->result_array();
+
 		$data = [
 			'tipo' => $tipo,
 			'nivel' => $nivelAcesso,
@@ -96,6 +103,7 @@ class Requisicao_pessoal extends MY_Controller
 			'funcoes' => ['' => 'selecione...'],
 			'modulo' => '',
 			'regimes_contratacao' => $this->RequisicaoPessoalModel::REGIMES_CONTRATACAO,
+			'centros_custo' => ['' => 'selecione...'] + array_column($centrosCusto, 'descricao', 'descricao'),
 		];
 
 		if ($tipo != 'empresa') {
@@ -973,6 +981,9 @@ PIS (2)';
 		if (strlen($data->valor_cesta_basica) > 0) {
 			$data->valor_cesta_basica = number_format($data->valor_cesta_basica, 2, ',', '.');
 		}
+		if (strlen($data->valor_seguro_vida) > 0) {
+			$data->valor_seguro_vida = number_format($data->valor_seguro_vida, 2, ',', '.');
+		}
 		if (strlen($data->valor_participacao_resultados) > 0) {
 			$data->valor_participacao_resultados = number_format($data->valor_participacao_resultados, 2, ',', '.');
 		}
@@ -1040,6 +1051,29 @@ PIS (2)';
 			->result_array();
 
 		echo json_encode(['input' => $input, 'data' => $data, 'indicados' => $indicados]);
+	}
+
+	//--------------------------------------------------------------------
+
+	public function ajax_informacoes()
+	{
+		$row = $this->db
+			->select('a.sumario, a.formacao_experiencia, a.competencias_tecnicas, a.competencias_comportamentais')
+			->join('job_descriptor b', 'b.id = a.id_descritor')
+			->where('b.id_empresa', $this->session->userdata('empresa'))
+			->where('b.id_cargo', $this->input->get('id_cargo'))
+			->where('b.id_funcao', $this->input->get('id_funcao'))
+			->order_by('b.data', 'desc')
+			->get('job_descriptor_consolidados a')
+			->row_array();
+		if ($row) {
+			$row = array_map(function ($item) {
+				return html_entity_decode(strip_tags($item), ENT_QUOTES, 'UTF-8');
+			}, $row);
+		} else {
+			$row = ['sumario' => null, 'formacao_experiencia' => null, 'competencias_tecnicas' => null, 'competencias_comportamentais' => null];
+		}
+		echo json_encode($row);
 	}
 
 	//--------------------------------------------------------------------
@@ -1120,10 +1154,12 @@ PIS (2)';
 			$data['requisitante_externo'] = null;
 		}
 		if (empty($data['id_estado'])) {
-			$data['id_estado'] = null;
+			exit(json_encode(['erro' => 'O estado é obrigatório.']));
+//			$data['id_estado'] = null;
 		}
 		if (empty($data['id_municipio'])) {
-			$data['id_municipio'] = null;
+			exit(json_encode(['erro' => 'O município é obrigatório.']));
+//			$data['id_municipio'] = null;
 		}
 		if (empty($data['municipio'])) {
 			$data['municipio'] = null;
@@ -1134,11 +1170,17 @@ PIS (2)';
 		if (strlen($data['cargo_externo']) == 0) {
 			$data['cargo_externo'] = null;
 		}
+		if ($data['tipo_vaga'] == 'I' and is_null($data['id_cargo']) or $data['tipo_vaga'] == 'E' and is_null($data['cargo_externo'])) {
+			exit(json_encode(['erro' => 'O cargo é obrigatório.']));
+		}
 		if (empty($data['id_funcao'])) {
 			$data['id_funcao'] = null;
 		}
 		if (strlen($data['funcao_externa']) == 0) {
 			$data['funcao_externa'] = null;
+		}
+		if ($data['tipo_vaga'] == 'I' and is_null($data['id_funcao']) or $data['tipo_vaga'] == 'E' and is_null($data['funcao_externa'])) {
+			exit(json_encode(['erro' => 'A função é obrigatório.']));
 		}
 		if (isset($data['vagas_deficiente'])) {
 			$data['vagas_deficiente'] = 1;
@@ -1155,9 +1197,9 @@ PIS (2)';
 		if (!empty($data['aprovado_por']) == false) {
 			$data['aprovado_por'] = null;
 		}
-		if (isset($data['selecionador']) and strlen($data['selecionador']) == 0) {
-			$data['selecionador'] = null;
-		}
+//		if (isset($data['selecionador']) and strlen($data['selecionador']) == 0) {
+//			$data['selecionador'] = null;
+//		}
 
 		$data['data_abertura'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_abertura'])));
 		if ($data['previsao_inicio']) {
@@ -1215,10 +1257,15 @@ PIS (2)';
 		} else {
 			$data['valor_vale_refeicao'] = null;
 		}
-		if (isset($data['valor_cesta_basica']) and strlen($data['valor_cesta_basica']) > 0) {
-			$data['valor_cesta_basica'] = str_replace(['.', ','], ['', '.'], $data['valor_cesta_basica']);
+//		if (isset($data['valor_cesta_basica']) and strlen($data['valor_cesta_basica']) > 0) {
+//			$data['valor_cesta_basica'] = str_replace(['.', ','], ['', '.'], $data['valor_cesta_basica']);
+//		} else {
+//			$data['valor_cesta_basica'] = null;
+//		}
+		if (isset($data['valor_seguro_vida']) and strlen($data['valor_seguro_vida']) > 0) {
+			$data['valor_seguro_vida'] = str_replace(['.', ','], ['', '.'], $data['valor_seguro_vida']);
 		} else {
-			$data['valor_cesta_basica'] = null;
+			$data['valor_seguro_vida'] = null;
 		}
 		if (isset($data['valor_assistencia_medica']) and strlen($data['valor_assistencia_medica']) > 0) {
 			$data['valor_assistencia_medica'] = str_replace(['.', ','], ['', '.'], $data['valor_assistencia_medica']);
@@ -1376,10 +1423,12 @@ PIS (2)';
 			$data['requisitante_externo'] = null;
 		}
 		if (empty($data['id_estado'])) {
-			$data['id_estado'] = null;
+			exit(json_encode(['erro' => 'O estado é obrigatório.']));
+//			$data['id_estado'] = null;
 		}
 		if (empty($data['id_municipio'])) {
-			$data['id_municipio'] = null;
+			exit(json_encode(['erro' => 'O município é obrigatório.']));
+//			$data['id_municipio'] = null;
 		}
 		if (empty($data['municipio'])) {
 			$data['municipio'] = null;
@@ -1396,9 +1445,9 @@ PIS (2)';
 		if (strlen($data['funcao_externa']) == 0) {
 			$data['funcao_externa'] = null;
 		}
-		if (strlen($data['cargo_funcao_alternativo']) == 0) {
-			$data['cargo_funcao_alternativo'] = null;
-		}
+//		if (strlen($data['cargo_funcao_alternativo']) == 0) {
+//			$data['cargo_funcao_alternativo'] = null;
+//		}
 		if (isset($data['vagas_deficiente'])) {
 			$data['vagas_deficiente'] = 1;
 		} else {
@@ -1414,9 +1463,9 @@ PIS (2)';
 		if (!empty($data['aprovado_por']) == false) {
 			$data['aprovado_por'] = null;
 		}
-		if (isset($data['selecionador']) and strlen($data['selecionador']) == 0) {
-			$data['selecionador'] = null;
-		}
+//		if (isset($data['selecionador']) and strlen($data['selecionador']) == 0) {
+//			$data['selecionador'] = null;
+//		}
 
 		$data['data_abertura'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_abertura'])));
 		if ($data['previsao_inicio']) {
@@ -1474,10 +1523,15 @@ PIS (2)';
 		} else {
 			$data['valor_vale_refeicao'] = null;
 		}
-		if (isset($data['valor_cesta_basica']) and strlen($data['valor_cesta_basica']) > 0) {
-			$data['valor_cesta_basica'] = str_replace(['.', ','], ['', '.'], $data['valor_cesta_basica']);
+//		if (isset($data['valor_cesta_basica']) and strlen($data['valor_cesta_basica']) > 0) {
+//			$data['valor_cesta_basica'] = str_replace(['.', ','], ['', '.'], $data['valor_cesta_basica']);
+//		} else {
+//			$data['valor_cesta_basica'] = null;
+//		}
+		if (isset($data['valor_seguro_vida']) and strlen($data['valor_seguro_vida']) > 0) {
+			$data['valor_seguro_vida'] = str_replace(['.', ','], ['', '.'], $data['valor_seguro_vida']);
 		} else {
-			$data['valor_cesta_basica'] = null;
+			$data['valor_seguro_vida'] = null;
 		}
 		if (isset($data['valor_assistencia_medica']) and strlen($data['valor_assistencia_medica']) > 0) {
 			$data['valor_assistencia_medica'] = str_replace(['.', ','], ['', '.'], $data['valor_assistencia_medica']);
@@ -1545,7 +1599,8 @@ PIS (2)';
 			'vale_refeicao',
 			'assistencia_medica',
 			'plano_odontologico',
-			'cesta_basica',
+//			'cesta_basica',
+			'seguro_vida',
 			'participacao_resultados',
 			'exame_clinico',
 			'audiometria',
@@ -2117,6 +2172,7 @@ PIS (2)';
                        CASE WHEN a.assistencia_medica > 0 THEN 'Assistência médica' END AS assistencia_medica,
                        CASE WHEN a.plano_odontologico > 0 THEN 'Plano odontológico' END AS plano_odontologico,
                        CASE WHEN a.cesta_basica > 0 THEN 'Cesta básica' END AS cesta_basica,
+                       CASE WHEN a.seguro_vida > 0 THEN 'Seguro de vida' END AS seguro_vida,
                        CASE WHEN a.participacao_resultados > 0 THEN 'Ajuda de custo' END AS participacao_resultados,
                        NULL AS beneficios,
                        CONCAT('R$ ', FORMAT(a.remuneracao_mensal, 2, 'de_DE')) AS remuneracao_mensal,
@@ -2172,6 +2228,7 @@ PIS (2)';
 			$row->assistencia_medica,
 			$row->plano_odontologico,
 			$row->cesta_basica,
+			$row->seguro_vida,
 			$row->participacao_resultados,
 		];
 
@@ -2258,6 +2315,7 @@ PIS (2)';
 			->select("(CASE a.vale_alimentacao WHEN 1 THEN 'vale alimentação' END) AS vale_alimentacao", false)
 			->select("(CASE a.vale_refeicao WHEN 1 THEN 'vale refeição' END) AS vale_refeicao", false)
 			->select("(CASE a.cesta_basica WHEN 1 THEN 'cesta básica' END) AS cesta_basica", false)
+			->select("(CASE a.seguro_vida WHEN 1 THEN 'seguro de vida' END) AS seguro_vida", false)
 			->select("(CASE a.assistencia_medica WHEN 1 THEN 'assistência médica' END) AS assistencia_medica", false)
 			->select("(CASE a.plano_odontologico WHEN 1 THEN 'plano odontológico' END) AS plano_odontologico", false)
 			->select("(CASE a.participacao_resultados WHEN 1 THEN 'ajuda de custo' END) AS participacao_resultados", false)
@@ -2276,6 +2334,7 @@ PIS (2)';
 			'vale_alimentacao' => $data['vale_alimentacao'],
 			'vale_refeicao' => $data['vale_refeicao'],
 			'cesta_basica' => $data['cesta_basica'],
+			'seguro_vida' => $data['seguro_vida'],
 			'assistencia_medica' => $data['assistencia_medica'],
 			'plano_odontologico' => $data['plano_odontologico'],
 			'participacao_resultados' => $data['participacao_resultados'],

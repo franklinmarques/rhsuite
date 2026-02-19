@@ -56,6 +56,8 @@ class Requisicao_pessoal_model extends MY_Model
 		'valor_plano_odontologico' => 'decimal|max_length[8]',
 		'cesta_basica' => 'integer|max_length[1]',
 		'valor_cesta_basica' => 'decimal|max_length[8]',
+		'seguro_vida' => 'integer|max_length[1]',
+		'valor_seguro_vida' => 'decimal|max_length[8]',
 		'participacao_resultados' => 'integer|max_length[1]',
 		'valor_participacao_resultados' => 'decimal|max_length[8]',
 		'local_trabalho' => 'max_length[255]',

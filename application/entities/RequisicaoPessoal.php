@@ -55,6 +55,8 @@ class RequisicaoPessoal extends Entity
 		'valor_plano_odontologico' => '?float',
 		'cesta_basica' => '?int',
 		'valor_cesta_basica' => '?float',
+		'seguro_vida' => '?int',
+		'valor_seguro_vida' => '?float',
 		'participacao_resultados' => '?int',
 		'valor_participacao_resultados' => '?float',
 		'local_trabalho' => '?string',
