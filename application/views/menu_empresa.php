@@ -79,6 +79,9 @@ $usuariox = $this->db->get('usuarios')->row();
 						<li class="<?php echo(in_array($this->uri->rsegment(2), array('cargo_funcao')) ? 'active' : ''); ?>">
 							<a href="<?= site_url('cargo_funcao'); ?>">Gerenciar Cargos/Funções</a>
 						</li>
+						<li class="<?php echo(in_array($this->uri->rsegment(2), array('centros_custo')) ? 'active' : ''); ?>">
+							<a href="<?= site_url('centros_custo'); ?>">Gerenciar Centros de Custo</a>
+						</li>
 					</ul>
 				</li>
 
