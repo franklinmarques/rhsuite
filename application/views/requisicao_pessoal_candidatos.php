@@ -78,7 +78,8 @@
 					<tr class="active">
 						<th rowspan="2" style="vertical-align: middle;">Req.</th>
 						<th rowspan="2" style="vertical-align: middle;">Abertura</th>
-						<th rowspan="2" style="vertical-align: middle;">Selecionador(a)</th>
+						<th rowspan="2" style="vertical-align: middle;" nowrap>Selecionador(a) 1</th>
+						<th rowspan="2" style="vertical-align: middle;" nowrap>Selecionador(a) 2</th>
 						<th rowspan="2" style="vertical-align: middle;">Cargo da vaga</th>
 						<th rowspan="2" style="vertical-align: middle;">Total vagas</th>
 						<th rowspan="2" style="vertical-align: middle;">Departamento</th>
@@ -173,11 +174,11 @@
 			'columnDefs': [
 				{
 					'width': '16%',
-					'targets': [2, 3, 5, 6, 7, 8]
+					'targets': [2, 3, 4, 6, 7, 8, 9],
 				},
 				{
 					'className': 'text-center',
-					'targets': [0, 1, 4, 9, 13, 15, 19, 21]
+					'targets': [0, 1, 5, 10, 14, 16, 20, 22]
 				},
 				{
 					'createdCell': function (td, cellData, rowData, row, col) {
@@ -185,7 +186,7 @@
 							$(td).css('background-color', '#ff0');
 						}
 					},
-					'targets': [13, 14, 15, 16, 17, 18, 19, 20, 21]
+					'targets': [14, 15, 16, 17, 18, 19, 20, 21, 22]
 				}
 			],
 			'preDrawCallback': function () {
@@ -206,7 +207,7 @@
 
 				$('#xlxs').prop('href', '<?= site_url('requisicao_pessoal_candidatos/exportar_xlsx'); ?>' + search);
 			},
-			'rowsGroup': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+			'rowsGroup': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 		});
 
 	});

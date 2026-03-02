@@ -234,11 +234,11 @@
 								<span class="help-block"></span>
 							</div>
 						</div>
-						<div class="row form-group avaliador">
+						<!--<div class="row form-group avaliador">
 							<input type="hidden" value="" name="id_avaliador[]"/>
 							<label class="control-label col-md-2">Avaliador(a) 3</label>
 							<div class="col-md-6">
-								<?= form_dropdown('avaliador[]', $colaboradores, '', 'class="form-control"') ?>
+								<?php /*= form_dropdown('avaliador[]', $colaboradores, '', 'class="form-control"') */?>
 							</div>
 							<label class="control-label col-md-2">Data 3&ordf; avaliação</label>
 							<div class="col-md-2">
@@ -246,7 +246,7 @@
 									   class="data form-control data_avaliacao text-center" type="text">
 								<span class="help-block"></span>
 							</div>
-						</div>
+						</div>-->
 					</div>
 				</form>
 			</div>

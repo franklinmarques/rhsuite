@@ -1515,7 +1515,7 @@ class Funcionario extends MY_Controller
 		$data['data_termino'] = '';
 		$data['observacoes_avaliacao_exp'] = $funcionario->observacoes_avaliacao_exp;
 		$modelos = $this->db
-			->where_in('tipo', ['P', 'M'])
+			->where_in('tipo', ['P', 'M', 'A', 'D', 'S'])
 			->get('avaliacao_exp_modelos')
 			->result();
 		$data['id_modelo'] = ['' => 'selecione...'];

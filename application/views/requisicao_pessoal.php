@@ -14,15 +14,18 @@
 					<?php endif; ?>
 				</ol>
 				<div class="row">
-					<div class="col-xs-6">
+					<div class="col-xs-8">
 						<button class="btn btn-info" onclick="addRequisicao()">
 							<i class="glyphicon glyphicon-plus"></i> Nova requisição de pessoal
 						</button>
 						<button class="btn btn-primary" onclick="relatorioConsolidado();">
 							<i class="fa fa-print"></i> Relatório consolidado
 						</button>
+						<button class="btn btn-primary" onclick="relatorioSlas();">
+							<i class="fa fa-print"></i> Relatório de SLAs
+						</button>
 					</div>
-					<div class="col-xs-6 text-right">
+					<div class="col-xs-4 text-right">
 						<button class="btn btn-sm btn-info" onclick="exportarPdf();">
 							<i class="glyphicon glyphicon-download-alt"></i> Exportar PDF
 						</button>
@@ -68,16 +71,16 @@
 									<select id="estagio" class="form-control filtro input-sm"
 											autocomplete="off">
 										<option value="">Todos</option>
-										<option value="1">01/10 - Alinhando perfil</option>
-										<option value="2">02/10 - Divulgando vagas</option>
-										<option value="3">03/10 - Triando currículos</option>
-										<option value="4">04/10 - Convocando candidatos</option>
-										<option value="5">05/10 - Entrevistando candidatos</option>
-										<option value="6">06/10 - Elaborando pareceres</option>
-										<option value="7">07/10 - Aguardando gestor</option>
-										<option value="8">08/10 - Entrevista solicitante</option>
-										<option value="9">09/10 - Exame adissional</option>
-										<option value="10">10/10 - Entrega documentos</option>
+										<option value="1">1. Abertura da vaga pelo solicitante</option>
+										<option value="2">2. Validação e alinhamento do perfil</option>
+										<option value="3">3. Início da triagem</option>
+										<option value="4">4. Entrevistas com candidatos</option>
+										<option value="5">5. Envio do parecer ao gestor</option>
+										<option value="6">6. Entrevista com gestor</option>
+										<option value="7">7. Parecer final do gestor</option>
+										<option value="8">8. Aprovação</option>
+										<option value="9">9. Envio de documentos e exame médico</option>
+										<option value="10">10. Contratação/admissão</option>
 										<option value="11">Faturamento</option>
 										<option value="12">Processo finalizado</option>
 									</select>
@@ -203,7 +206,7 @@
 								<hr>
 								<!--                                    --><?php //if ($usuario['depto'] == 'Gestão de Pessoas'): ?>
 								<div class="row form-group">
-									<label class="control-label col-md-2">Selecionador(a)</label>
+									<label class="control-label col-md-2">Selecionador(a) 1</label>
 									<div class="col-md-9">
 										<select name="selecionador" class="form-control">
 											<option value="">selecione...</option>
@@ -213,6 +216,14 @@
 									<div class="col-md-2">
 										<input name="spa" class="form-control" type="number" size="6">
 									</div>-->
+								</div>
+								<div class="row form-group">
+									<label class="control-label col-md-2">Selecionador(a) 2</label>
+									<div class="col-md-9">
+										<select name="selecionador_2" class="form-control">
+											<option value="">selecione...</option>
+										</select>
+									</div>
 								</div>
 
 								<!--                                    --><?php //endif; ?>
@@ -226,12 +237,6 @@
 											<option value="E">Externa</option>
 										</select>
 									</div>
-									<label class="control-label col-md-2">Data abertura RP <span
-											class="text-danger">*</span></label>
-									<div class="col-md-2">
-										<input name="data_abertura" placeholder="dd/mm/aaaa"
-											   class="form-control text-center data" type="text">
-									</div>
 									<div class="col-md-3">
 										<div class="checkbox">
 											<label>
@@ -241,29 +246,11 @@
 										</div>
 									</div>
 								</div>
-								<div class="row form-group">
-									<label class="control-label col-md-2">Pendências na RP</label>
-									<div class="col-md-6">
-                                            <textarea name="descricao_pendencias" rows="5" style="color:#d9534f;"
-													  class="form-control gestao_pessoas"></textarea>
-									</div>
-									<div class="col-md-2">
-										<label class="control-label text-nowrap">Data início processo
-											seletivo</label>
-										<input name="data_processo_seletivo" placeholder="dd/mm/aaaa"
-											   class="form-control text-center data gestao_pessoas" type="text">
-										<br>
-										<button id="informar_pendencia" type="button" class="btn btn-warning"
-												onclick="informarPendenciaRequisicao();">Informar requisitante sobre
-											pendência
-										</button>
-									</div>
-								</div>
-								<?php if ($tipo == 'empresa' or $selecionador or true): ?>
+								<?php if ($tipo == 'empresa' or true): ?>
 									<div class="row form-group">
 										<label class="control-label col-md-2">Status <span
 												class="text-danger">*</span></label>
-										<div class="col-md-4">
+										<div class="col-md-3">
 											<select name="status" class="form-control">
 												<option value="A">Ativa</option>
 												<option value="S">Suspensa</option>
@@ -275,47 +262,180 @@
 												<option value="R">Pendências na RP</option>
 											</select>
 										</div>
-										<label class="control-label col-md-1" style="padding-right: 6px;">Estágio
+										<div class="col-md-2">
+											<button id="informar_pendencia" type="button" class="btn btn-warning"
+													onclick="informarPendenciaRequisicao();">Informar requisitante sobre
+												pendência
+											</button>
+										</div>
+									</div>
+								<?php endif; ?>
+								<div class="row form-group">
+									<label class="control-label col-md-2">Pendências na RP</label>
+									<div class="col-md-9">
+                                            <textarea name="descricao_pendencias" rows="3" style="color:#d9534f;"
+													  class="form-control gestao_pessoas"></textarea>
+									</div>
+								</div>
+								<?php if ($tipo == 'empresa' or true): ?>
+									<div class="row form-group">
+										<label class="control-label col-md-2" style="padding-right: 6px;">Estágio
 											<span class="text-danger">*</span></label>
 										<div class="col-md-4">
 											<select name="estagio" class="form-control">
-												<option value="1">01/10 - Alinhando perfil</option>
-												<option value="2">02/10 - Divulgando vagas</option>
-												<option value="3">03/10 - Triando currículos</option>
-												<option value="4">04/10 - Convocando candidatos</option>
-												<option value="5">05/10 - Entrevistando candidatos</option>
-												<option value="6">06/10 - Elaborando pareceres</option>
-												<option value="7">07/10 - Aguardando gestor</option>
-												<option value="8">08/10 - Entrevista solicitante</option>
-												<option value="9">09/10 - Exame adissional</option>
-												<option value="10">10/10 - Entrega documentos</option>
+												<option value="1">1. Abertura da vaga pelo solicitante</option>
+												<option value="2">2. Validação e alinhamento do perfil</option>
+												<option value="3">3. Início da triagem</option>
+												<option value="4">4. Entrevistas com candidatos</option>
+												<option value="5">5. Envio do parecer ao gestor</option>
+												<option value="6">6. Entrevista com gestor</option>
+												<option value="7">7. Parecer final do gestor</option>
+												<option value="8">8. Aprovação</option>
+												<option value="9">9. Envio de documentos e exame médico</option>
+												<option value="10">10. Contratação/admissão</option>
 												<option value="11">Faturamento</option>
 												<option value="12">Processo finalizado</option>
 											</select>
 										</div>
+										<?php if ($id_depto === '7' or $depto === 'Gestão de Pessoas' or $tipo === 'empresa'): ?>
+											<label class="control-label col-md-2">Data abertura RP <span
+													class="text-danger">*</span></label>
+											<div class="col-md-2">
+												<input name="data_abertura" placeholder="dd/mm/aaaa"
+													   class="form-control text-center data datas_estagio" type="text">
+											</div>
+										<?php else: ?>
+											<input type="hidden" name="data_abertura">
+										<?php endif; ?>
 									</div>
 								<?php endif; ?>
 								<?php if ($id_depto === '7' or $depto === 'Gestão de Pessoas' or $tipo === 'empresa'): ?>
 									<div class="row form-group gestao_pessoas">
-										<label class="control-label col-md-2 text-nowrap">Data fechamento RP</label>
+										<label class="control-label col-md-3">Data início processo seletivo</label>
+										<div class="col-md-2">
+											<input name="data_processo_seletivo" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_processo_seletivo" class="form-control text-center"
+												   readonly title="Nº de dias a partir da abertura de RP">
+										</div>
+										<label class="control-label col-md-2">Início triagem</label>
+										<div class="col-md-2">
+											<input name="data_inicio_triagem" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_inicio_triagem" class="form-control text-center"
+												   readonly title="Nº de dias a partir da abertura de RP">
+										</div>
+									</div>
+									<div class="row form-group gestao_pessoas">
+										<label class="control-label col-md-3">Entrevistas candidatos</label>
+										<div class="col-md-2">
+											<input name="data_entrevistas_candidatos" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_entrevistas_candidatos" class="form-control text-center"
+												   readonly title="Nº de dias a partir da abertura de RP">
+										</div>
+										<label class="control-label col-md-2">Envio parecer gestor</label>
+										<div class="col-md-2">
+											<input name="data_envio_parecer_gestor" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_envio_parecer_gestor" class="form-control text-center"
+												   readonly title="Nº de dias a partir da abertura de RP">
+										</div>
+									</div>
+									<div class="row form-group gestao_pessoas">
+										<label class="control-label col-md-3">Entrevistas com gestor</label>
+										<div class="col-md-2">
+											<input name="data_entrevista_gestor" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_entrevista_gestor" class="form-control text-center"
+												   readonly title="Nº de dias a partir da abertura de RP">
+										</div>
+										<label class="control-label col-md-2">Parecer final gestor</label>
+										<div class="col-md-2">
+											<input name="data_parecer_final_gestor" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_parecer_final_gestor" class="form-control text-center"
+												   readonly title="Nº de dias a partir da abertura de RP">
+										</div>
+									</div>
+									<div class="row form-group gestao_pessoas">
+										<label class="control-label col-md-3">Aprovação candidato</label>
+										<div class="col-md-2">
+											<input name="data_aprovacao_candidato" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_aprovacao_candidato" class="form-control text-center"
+												   readonly title="Nº de dias a partir da abertura de RP">
+										</div>
+										<label class="control-label col-md-2">Envio docs. e exame médico</label>
+										<div class="col-md-2">
+											<input name="data_envio_docs_exame_medico" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_envio_docs_exame_medico"
+												   class="form-control text-center" readonly
+												   title="Nº de dias a partir da abertura de RP">
+										</div>
+									</div>
+									<div class="row form-group gestao_pessoas">
+										<label class="control-label col-md-3">Contratação/admissão</label>
+										<div class="col-md-2">
+											<input name="data_contratacao_admisssao" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
+										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_contratacao_admisssao" class="form-control text-center"
+												   readonly title="Nº de dias a partir da abertura de RP">
+										</div>
+										<label class="control-label col-md-2">Data fechamento RP</label>
 										<div class="col-md-2">
 											<input name="data_fechamento" placeholder="dd/mm/aaaa"
-												   class="form-control text-center data gestao_pessoas" type="text">
+												   class="form-control text-center data datas_estagio gestao_pessoas"
+												   type="text">
 										</div>
+										<div class="col-sm-1">
+											<input id="dias_ate_fechamento" class="form-control text-center" readonly
+												   title="Nº de dias a partir da abertura de RP">
+										</div>
+									</div>
+									<!--<div class="row form-group gestao_pessoas">
 										<label class="control-label col-md-3">Data solicitação exame médico</label>
 										<div class="col-md-2">
 											<input name="data_solicitacao_exame"
 												   class="form-control text-center data gestao_pessoas"
 												   type="text" placeholder="dd/mm/aaaa">
 										</div>
-										<label class="control-label col-md-1">Dias ativos</label>
+										<label class="control-label col-md-2">Dias ativos</label>
 										<div class="col-md-2">
 											<input name="dias_ativos" id="dias_ativos" class="form-control numero"
 												   type="text">
 										</div>
-									</div>
+									</div>-->
 									<div class="row form-group gestao_pessoas">
-										<label class="control-label col-md-2">Data suspensão RP</label>
+										<label class="control-label col-md-3">Data suspensão RP</label>
 										<div class="col-md-2">
 											<input name="data_suspensao" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data gestao_pessoas" type="text">
@@ -327,6 +447,19 @@
 												   type="text" placeholder="dd/mm/aaaa">
 										</div>
 									</div>
+								<?php else: ?>
+									<input type="hidden" name="data_processo_seletivo">
+									<input type="hidden" name="data_inicio_triagem">
+									<input type="hidden" name="data_entrevistas_candidatos">
+									<input type="hidden" name="data_envio_parecer_gestor">
+									<input type="hidden" name="data_entrevista_gestor">
+									<input type="hidden" name="data_parecer_final_gestor">
+									<input type="hidden" name="data_aprovacao_candidato">
+									<input type="hidden" name="data_envio_docs_exame_medico">
+									<input type="hidden" name="data_contratacao_admisssao">
+									<input type="hidden" name="data_fechamento">
+									<input type="hidden" name="data_suspensao">
+									<input type="hidden" name="data_cancelamento">
 								<?php endif; ?>
 								<div class="row form-group">
 									<label class="control-label col-md-2">Departamento <span
@@ -1333,10 +1466,70 @@
 	});
 
 	$('[name="estagio"]').on('change', function () {
-		if (this.value === '2' && $('#form input[name="data_processo_seletivo"]').val() === '') {
-			$('[name="data_processo_seletivo"]').val(moment().format('DD/MM/YYYY'));
+		let field = '';
+		switch (this.value) {
+			case '2':
+				field = 'data_processo_seletivo';
+				break;
+			case '3':
+				field = 'data_inicio_triagem';
+				break;
+			case '4':
+				field = 'data_entrevistas_candidatos';
+				break;
+			case '5':
+				field = 'data_envio_parecer_gestor';
+				break;
+			case '6':
+				field = 'data_entrevista_gestor';
+				break;
+			case '7':
+				field = 'data_parecer_final_gestor';
+				break;
+			case '8':
+				field = 'data_aprovacao_candidato';
+				break;
+			case '9':
+				field = 'data_envio_docs_exame_medico';
+				break;
+			case '10':
+				field = 'data_contratacao_admisssao';
+				break;
 		}
-		$('#form input[name="data_processo_seletivo"]').prop('disabled', this.value !== '2');
+		// $('#form input[name="data_processo_seletivo"]').prop('readonly', true);
+		// $('#form input[name="data_inicio_triagem"]').prop('readonly', true);
+		// $('#form input[name="data_entrevistas_candidatos"]').prop('readonly', true);
+		// $('#form input[name="data_envio_parecer_gestor"]').prop('readonly', true);
+		// $('#form input[name="data_entrevista_gestor"]').prop('readonly', true);
+		// $('#form input[name="data_parecer_final_gestor"]').prop('readonly', true);
+		// $('#form input[name="data_aprovacao_candidato"]').prop('readonly', true);
+		// $('#form input[name="data_envio_docs_exame_medico"]').prop('readonly', true);
+		// $('#form input[name="data_contratacao_admisssao"]').prop('readonly', true);
+		if (field !== '' && $('#form input[name="' + field + '"]').val() === '') {
+			$('[name="' + field + '"]').val(moment().format('DD/MM/YYYY')).trigger('change');
+			// $('#form input[name="' + field + '"]').prop('readonly', false);
+		}
+	});
+
+	$('.datas_estagio').on('change', function () {
+		const data_abertura = moment($('#form input[name="data_abertura"]').val(), 'DD/MM/YYYY');
+		let dias = [];
+		if (this.name === 'data_abertura') {
+			$('.datas_estagio').slice(1).each(function (i, e) {
+				dias.push(e.name);
+			});
+		} else {
+			dias.push(this.name);
+		}
+		dias.forEach(function (input_name) {
+			const data = $('#form input[name="' + input_name + '"]').val();
+			if (data === '') {
+				return;
+			}
+			const input_data = moment(data, 'DD/MM/YYYY');
+			const input_dias = input_name.replace('data', 'dias_ate');
+			$('#' + input_dias).val(input_data.diff(data_abertura, 'days'));
+		});
 	});
 
 	$('.estrutura').on('change', function () {
@@ -1561,12 +1754,13 @@
 				$('#interno, #cargo_interno, #funcao_interna, .cargo_funcao_alternativo').show();
 				$('[name="status"]').prop('disabled', <?= ($tipo == 'empresa' or $selecionador) ? 'false' : 'false' ?>);
 				$('[name="data_processo_seletivo"]').prop('disabled', true);
-				$('[name="selecionador"], [name="spa"]').prop('disabled', true);
+				$('[name="selecionador"], [name="selecionador_2"], [name="spa"]').prop('disabled', true);
 				$('.estrutura').prop('disabled', false);
 				$('.beneficio').trigger('change');
 				$('#dados_cuidadores').hide();
 				$('#dados_cuidadores input').val('');
 				$('[name="selecionador"]').html($(json.selecionador).html());
+				$('[name="selecionador_2"]').html($(json.selecionador_2).html());
 				$('[name="aprovado_por"]').html($(json.aprovado_por).html());
 				$('[name="id_municipio"]').html($(json.municipios).html());
 				$('#btnAprovarContratacao, #btnAprovarContratacao2').hide();
@@ -1605,7 +1799,7 @@
 				const input = json.input;
 				const data = json.data;
 
-				$('[name="selecionador"], [name="spa"]').prop('disabled', false);
+				$('[name="selecionador"], [name="selecionador_2"], [name="spa"]').prop('disabled', false);
 				$.each(data, function (key, value) {
 					if ($('#form [name="' + key + '"]').is(':checkbox') === false) {
 						$('#form [name="' + key + '"]').val(value);
@@ -1619,14 +1813,23 @@
 				$('#id_setor').html($(input.setor).html());
 				$('[name="id_funcao"]').html($(input.funcao).html());
 				$('[name="selecionador"]').html($(input.selecionador).html());
+				$('[name="selecionador_2"]').html($(input.selecionador_2).html());
 				$('[name="id_municipio"]').html($(input.municipios).html());
 				$('[name="requisitante_interno"]').html($(input.requisitante_interno).html());
 				$('[name="requisitante_externo"]').html($(input.requisitante_externo).html());
 				$('[name="requisitante_interno"]').val(data.requisitante_interno);
 				$('[name="requisitante_externo"]').val(data.requisitante_externo);
 				$('[name="id_estado"]').val(data.id_estado);
-				$('[name="data_processo_seletivo"]').prop('disabled', data.estagio !== '2');
-				$('[name="status"]').trigger('change').prop('disabled', input.status_desabilitado);
+				// $('[name="data_processo_seletivo"]').prop('readonly', data.estagio !== '2');
+				// $('[name="data_inicio_triagem"]').prop('readonly', data.estagio !== '3');
+				// $('[name="data_entrevistas_candidatos"]').prop('readonly', data.estagio !== '4');
+				// $('[name="data_envio_parecer_gestor"]').prop('readonly', data.estagio !== '5');
+				// $('[name="data_entrevista_gestor"]').prop('readonly', data.estagio !== '6');
+				// $('[name="data_parecer_final_gestor"]').prop('readonly', data.estagio !== '7');
+				// $('[name="data_aprovacao_candidato"]').prop('readonly', data.estagio !== '8');
+				// $('[name="data_envio_docs_exame_medico"]').prop('readonly', data.estagio !== '9');
+				// $('[name="data_contratacao_admisssao"]').prop('readonly', data.estagio !== '10');
+				$('[name="status"]').trigger('change').prop('readonly', input.status_desabilitado);
 				// if (data.tipo_vaga === 'I') {
 				// } else if (data.tipo_vaga === 'E') {
 				// }
@@ -1639,7 +1842,7 @@
 					if ((data.aprovado_por === '<?= $idUsuario; ?>' || '<?= $idUsuario; ?>' === '') && (data.data_aprovacao === '' || data.data_aprovacao === null)) {
 						$('#btnAprovarContratacao, #btnAprovarContratacao2').show().prop('disabled', false);
 					} else {
-						$('#btnAprovarContratacao, #btnAprovarContratacao2').hide();
+						$('#btnAprovarContratacao, #btnAprovarContratacao2').show();
 					}
 				} else {
 					$('#btnAprovarContratacao, #btnAprovarContratacao2').hide();
@@ -1946,6 +2149,31 @@
 		q.push("data_termino=" + $('#data_termino').val());
 
 		window.open('<?= site_url('requisicao_pessoal_consolidados/relatorio') ?>/q?' + q.join('&'), '_blank');
+	}
+
+	function relatorioSlas() {
+		let search = '';
+		let q = [];
+		const status = $('#status').val();
+		const data_inicio = $('#data_inicio').val();
+		const data_termino = $('#data_termino').val();
+		const depto = $('#depto').val();
+		if (status.length > 0) {
+			q.push("status=" + status);
+		}
+		if (data_inicio.length > 0) {
+			q.push("data_inicio=" + data_inicio);
+		}
+		if (data_termino.length > 0) {
+			q.push("data_termino=" + data_termino);
+		}
+		if (depto.length > 0) {
+			q.push("departamento=" + depto);
+		}
+		if (q.length > 0) {
+			search = '?' + q.join('&');
+		}
+		window.open('<?= site_url('requisicao_pessoal/relatorio_slas') ?>' + search, '_blank');
 	}
 
 

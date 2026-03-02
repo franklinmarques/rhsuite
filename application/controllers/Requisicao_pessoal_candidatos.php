@@ -19,7 +19,7 @@ class Requisicao_pessoal_candidatos extends MY_Controller
 		$query = $this->listar($mesAnoInicio, $mesAnoTermino);
 
 		$config = [
-			'search' => ['selecionador', 'cargo', 'depto', 'area', 'setor', 'requisitante', 'candidato', 'fonte_contratacao'],
+			'search' => ['selecionador', 'selecionador_2', 'cargo', 'depto', 'area', 'setor', 'requisitante', 'candidato', 'fonte_contratacao'],
 		];
 
 		$this->load->library('dataTables', $config);
@@ -62,6 +62,7 @@ class Requisicao_pessoal_candidatos extends MY_Controller
 				$row->id,
 				$row->data_abertura_de,
 				$row->selecionador,
+				$row->selecionador_2,
 				$row->cargo,
 				$row->numero_vagas,
 				$row->depto,
@@ -100,7 +101,7 @@ class Requisicao_pessoal_candidatos extends MY_Controller
 		}
 
 		$qb = $this->db
-			->select('a.id, a.data_abertura, a.selecionador')
+			->select('a.id, a.data_abertura, a.selecionador, a.selecionador_2')
 			->select(['IFNULL(b.nome, a.cargo_funcao_alternativo) AS cargo, a.numero_vagas'], false)
 			->select('c.nome AS depto, d.nome AS area, d2.nome AS setor')
 			->select(["IF(a.tipo_vaga = 'I', e.nome, f.nome) AS requisitante"], false)

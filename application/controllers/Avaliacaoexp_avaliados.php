@@ -297,9 +297,11 @@ class Avaliacaoexp_avaliados extends MY_Controller
 					'id_avaliado' => $idAvaliado,
 					'id_avaliador' => $avaliador,
 					'data_avaliacao' => date('Y-m-d', strtotime(str_replace('/', '-', $dataAvaliacao[$k]))),
-					'data_final_periodo' => date('Y-m-d', strtotime(str_replace('/', '-', $dataFinalPeriodo[$k]))),
 					'intervalo_avaliacao' => (strlen($intervaloAvaliacao[$k] ?? '') > 0 ? $intervaloAvaliacao[$k] ?? null : null),
 				];
+				if (isset($dataFinalPeriodo[$k])) {
+					$data['data_final_periodo'] = date('Y-m-d', strtotime(str_replace('/', '-', $dataFinalPeriodo[$k])));
+				}
 
 				$this->db->insert('avaliacao_exp_avaliadores', $data);
 				$id = $this->db->insert_id();
@@ -409,9 +411,11 @@ class Avaliacaoexp_avaliados extends MY_Controller
 				'id_avaliado' => $id,
 				'id_avaliador' => $avaliador,
 				'data_avaliacao' => date('Y-m-d', strtotime(str_replace('/', '-', $dataAvaliacao[$k]))),
-				'data_final_periodo' => date('Y-m-d', strtotime(str_replace('/', '-', $dataFinalPeriodo[$k]))),
 				'intervalo_avaliacao' => (strlen($intervaloAvaliacao[$k] ?? '') > 0 ? $intervaloAvaliacao[$k] ?? null : null),
 			];
+			if (isset($dataFinalPeriodo[$k])) {
+				$data['data_final_periodo'] = date('Y-m-d', strtotime(str_replace('/', '-', $dataFinalPeriodo[$k])));
+			}
 
 			if ($idAvaliador[$k]) {
 				$row = $this->db->query("SELECT id_evento FROM avaliacao_exp_avaliadores WHERE id = $idAvaliador[$k]")->row();

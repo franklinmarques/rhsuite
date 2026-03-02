@@ -894,6 +894,7 @@ class Requisicao_pessoal extends MY_Controller
 			->result_array();
 		$selecionadores = ['' => 'selecione...'] + array_column($sqlSelecionador, 'nome', 'nome');
 		$data->selecionador = form_dropdown('selecionador', $selecionadores, '');
+		$data->selecionador_2 = form_dropdown('selecionador_2', $selecionadores, '');
 
 		$data->municipios = form_dropdown('', ['' => 'selecione...']);
 
@@ -933,6 +934,30 @@ PIS (2)';
 		}
 
 		$data->data_abertura = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_abertura)));
+		if ($data->data_inicio_triagem) {
+			$data->data_inicio_triagem = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_inicio_triagem)));
+		}
+		if ($data->data_entrevistas_candidatos) {
+			$data->data_entrevistas_candidatos = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_entrevistas_candidatos)));
+		}
+		if ($data->data_envio_parecer_gestor) {
+			$data->data_envio_parecer_gestor = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_envio_parecer_gestor)));
+		}
+		if ($data->data_entrevista_gestor) {
+			$data->data_entrevista_gestor = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_entrevista_gestor)));
+		}
+		if ($data->data_parecer_final_gestor) {
+			$data->data_parecer_final_gestor = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_parecer_final_gestor)));
+		}
+		if ($data->data_aprovacao_candidato) {
+			$data->data_aprovacao_candidato = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_aprovacao_candidato)));
+		}
+		if ($data->data_envio_docs_exame_medico) {
+			$data->data_envio_docs_exame_medico = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_envio_docs_exame_medico)));
+		}
+		if ($data->data_contratacao_admisssao) {
+			$data->data_contratacao_admisssao = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_contratacao_admisssao)));
+		}
 		if ($data->data_fechamento) {
 			$data->data_fechamento = date('d/m/Y', strtotime(str_replace('-', '/', $data->data_fechamento)));
 		}
@@ -1020,7 +1045,10 @@ PIS (2)';
 			->get('usuarios')
 			->result_array();
 		$selecionadores = ['' => 'selecione...'] + array_column($sqlSelecionador, 'nome', 'nome');
-		$selecionador = ['selecionador' => form_dropdown('selecionador', $selecionadores, $data->selecionador)];
+		$selecionador = [
+			'selecionador' => form_dropdown('selecionador', $selecionadores, $data->selecionador),
+			'selecionador_2' => form_dropdown('selecionador_2', $selecionadores, $data->selecionador_2),
+		];
 
 		$cidades = $this->db
 			->select('a.cod_mun, a.municipio')
@@ -1202,6 +1230,46 @@ PIS (2)';
 //		}
 
 		$data['data_abertura'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_abertura'])));
+		if ($data['data_inicio_triagem']) {
+			$data['data_inicio_triagem'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_inicio_triagem'])));
+		} else {
+			$data['data_inicio_triagem'] = null;
+		}
+		if ($data['data_entrevistas_candidatos']) {
+			$data['data_entrevistas_candidatos'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_entrevistas_candidatos'])));
+		} else {
+			$data['data_entrevistas_candidatos'] = null;
+		}
+		if ($data['data_envio_parecer_gestor']) {
+			$data['data_envio_parecer_gestor'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_envio_parecer_gestor'])));
+		} else {
+			$data['data_envio_parecer_gestor'] = null;
+		}
+		if ($data['data_entrevista_gestor']) {
+			$data['data_entrevista_gestor'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_entrevista_gestor'])));
+		} else {
+			$data['data_entrevista_gestor'] = null;
+		}
+		if ($data['data_parecer_final_gestor']) {
+			$data['data_parecer_final_gestor'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_parecer_final_gestor'])));
+		} else {
+			$data['data_parecer_final_gestor'] = null;
+		}
+		if ($data['data_aprovacao_candidato']) {
+			$data['data_aprovacao_candidato'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_aprovacao_candidato'])));
+		} else {
+			$data['data_aprovacao_candidato'] = null;
+		}
+		if ($data['data_envio_docs_exame_medico']) {
+			$data['data_envio_docs_exame_medico'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_envio_docs_exame_medico'])));
+		} else {
+			$data['data_envio_docs_exame_medico'] = null;
+		}
+		if ($data['data_contratacao_admisssao']) {
+			$data['data_contratacao_admisssao'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_contratacao_admisssao'])));
+		} else {
+			$data['data_contratacao_admisssao'] = null;
+		}
 		if ($data['previsao_inicio']) {
 			$data['previsao_inicio'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['previsao_inicio'])));
 		} else {
@@ -1468,6 +1536,46 @@ PIS (2)';
 //		}
 
 		$data['data_abertura'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_abertura'])));
+		if ($data['data_inicio_triagem']) {
+			$data['data_inicio_triagem'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_inicio_triagem'])));
+		} else {
+			$data['data_inicio_triagem'] = null;
+		}
+		if ($data['data_entrevistas_candidatos']) {
+			$data['data_entrevistas_candidatos'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_entrevistas_candidatos'])));
+		} else {
+			$data['data_entrevistas_candidatos'] = null;
+		}
+		if ($data['data_envio_parecer_gestor']) {
+			$data['data_envio_parecer_gestor'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_envio_parecer_gestor'])));
+		} else {
+			$data['data_envio_parecer_gestor'] = null;
+		}
+		if ($data['data_entrevista_gestor']) {
+			$data['data_entrevista_gestor'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_entrevista_gestor'])));
+		} else {
+			$data['data_entrevista_gestor'] = null;
+		}
+		if ($data['data_parecer_final_gestor']) {
+			$data['data_parecer_final_gestor'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_parecer_final_gestor'])));
+		} else {
+			$data['data_parecer_final_gestor'] = null;
+		}
+		if ($data['data_aprovacao_candidato']) {
+			$data['data_aprovacao_candidato'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_aprovacao_candidato'])));
+		} else {
+			$data['data_aprovacao_candidato'] = null;
+		}
+		if ($data['data_envio_docs_exame_medico']) {
+			$data['data_envio_docs_exame_medico'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_envio_docs_exame_medico'])));
+		} else {
+			$data['data_envio_docs_exame_medico'] = null;
+		}
+		if ($data['data_contratacao_admisssao']) {
+			$data['data_contratacao_admisssao'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_contratacao_admisssao'])));
+		} else {
+			$data['data_contratacao_admisssao'] = null;
+		}
 		if ($data['previsao_inicio']) {
 			$data['previsao_inicio'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['previsao_inicio'])));
 		} else {
@@ -2693,6 +2801,161 @@ PIS (2)';
 		$this->m_pdf->pdf->writeHTML($this->relatorio_consolidado(true));
 
 		$nome = 'Relatório Consolidado de Requisição de Pessoal';
+
+		$this->m_pdf->pdf->Output($nome . '.pdf', 'D');
+	}
+
+	//--------------------------------------------------------------------
+
+	public function relatorio_slas($isPdf = false)
+	{
+		$usuario = $this->db
+			->select('foto, foto_descricao')
+			->where('id', $this->session->userdata('empresa'))
+			->get('usuarios')
+			->row();
+
+		$status = $this->input->get('status');
+		$selecionador = $this->input->get('selecionador');
+		$depto = $this->input->get('departamento');
+		$area = $this->input->get('area');
+		$dataInicio = $this->input->get('data_inicio');
+		$dataTermino = $this->input->get('data_termino');
+
+		$grupo_status = [
+			'' => 'Todas',
+			'A,G,P,R' => 'Aguardando aprovação + Ativas + Fechadas parcialmente + Pendências na RP',
+			'A' => 'Ativas',
+			'S' => 'Suspensas',
+			'T' => 'Testes',
+			'C' => 'Canceladas',
+			'G' => 'Aguardando aprovação',
+			'F' => 'Fechadas',
+			'P' => 'Fechadas parcialmente',
+			'R' => 'Pendências na RP',
+			'D' => 'Deletadas',
+		];
+		$sqlSelecionador = $this->db
+			->select('nome')
+			->or_where('LOWER(nome_fantasia)', 'selecionador')
+			->order_by('nome', 'asc')
+			->get('usuarios')
+			->result_array();
+
+		$sqlDeptos = $this->db
+			->select('id, nome')
+			->where('id_empresa', $this->session->userdata('empresa'))
+			->order_by('nome', 'asc')
+			->get('empresa_departamentos')
+			->result_array();
+
+		$sqlAreas = $this->db
+			->select('id, nome')
+			->where('id_departamento', $depto)
+			->order_by('nome', 'asc')
+			->get('empresa_areas')
+			->result_array();
+		$areas = array_column($sqlAreas, 'nome', 'id');
+		if (!array_key_exists($area, $areas)) {
+			$area = null;
+		}
+
+		$qb = $this->db
+			->select("id, data_abertura, DATE_FORMAT(data_abertura, '%d/%m/%Y') AS data_abertura_de", false)
+			->select('DATEDIFF(data_processo_seletivo, data_abertura) AS dias_processo_seletivo', false)
+			->select('DATEDIFF(data_inicio_triagem, data_abertura) AS dias_inicio_triagem', false)
+			->select('DATEDIFF(data_entrevistas_candidatos, data_abertura) AS dias_entrevistas_candidatos', false)
+			->select('DATEDIFF(data_envio_parecer_gestor, data_abertura) AS dias_envio_parecer_gestor', false)
+			->select('DATEDIFF(data_entrevista_gestor, data_abertura) AS dias_entrevista_gestor', false)
+			->select('DATEDIFF(data_parecer_final_gestor, data_abertura) AS dias_parecer_final_gestor', false)
+			->select('DATEDIFF(data_aprovacao_candidato, data_abertura) AS dias_aprovacao_candidato', false)
+			->select('DATEDIFF(data_envio_docs_exame_medico, data_abertura) AS dias_envio_docs_exame_medico', false)
+			->select('DATEDIFF(data_contratacao_admisssao, data_abertura) AS dias_contratacao_admisssao', false);
+		if (!empty($status)) {
+			$qb->where_in('status', explode(',', $status) + ['']);
+		}
+		if (!empty($selecionador)) {
+			$qb->group_start()
+				->where('selecionador', $selecionador)
+				->or_where('selecionador_2', $selecionador)
+				->group_end();
+		}
+		if (!empty($depto)) {
+			$qb->where('id_depto', $depto);
+		}
+		if (!empty($area)) {
+			$qb->where('id_area', $area);
+		}
+		if (!empty($dataInicio)) {
+			$qb->where('data_abertura >=', date('Y-m-d', strtotime(str_replace('/', '-', $dataInicio))));
+		}
+		if (!empty($dataTermino)) {
+			$qb->where('data_abertura <=', date('Y-m-d', strtotime(str_replace('/', '-', $dataTermino))));
+		}
+		$rows = $qb->order_by('id')->get('requisicoes_pessoal')->result();
+
+		$medias = $this->db
+			->select("DATE_FORMAT(MIN(s.data_abertura), '%d/%m/%Y') AS data_inicio", false)
+			->select("DATE_FORMAT(MAX(s.data_abertura), '%d/%m/%Y') AS data_termino", false)
+			->select('ROUND(AVG(s.dias_processo_seletivo)) AS dias_processo_seletivo', false)
+			->select('ROUND(AVG(s.dias_inicio_triagem)) AS dias_inicio_triagem', false)
+			->select('ROUND(AVG(s.dias_entrevistas_candidatos)) AS dias_entrevistas_candidatos', false)
+			->select('ROUND(AVG(s.dias_envio_parecer_gestor)) AS dias_envio_parecer_gestor', false)
+			->select('ROUND(AVG(s.dias_entrevista_gestor)) AS dias_entrevista_gestor', false)
+			->select('ROUND(AVG(s.dias_parecer_final_gestor)) AS dias_parecer_final_gestor', false)
+			->select('ROUND(AVG(s.dias_aprovacao_candidato)) AS dias_aprovacao_candidato', false)
+			->select('ROUND(AVG(s.dias_envio_docs_exame_medico)) AS dias_envio_docs_exame_medico', false)
+			->select('ROUND(AVG(s.dias_contratacao_admisssao)) AS dias_contratacao_admisssao', false)
+			->get('(' . $this->db->last_query() . ') s')
+			->row();
+
+		$data = [
+			'foto' => 'imagens/usuarios/' . $usuario->foto,
+			'foto_descricao' => 'imagens/usuarios/' . $usuario->foto_descricao,
+			'data_inicio' => $dataInicio ?: $medias->data_inicio,
+			'data_termino' => $dataTermino ?: $medias->data_termino,
+			'grupo_status' => $grupo_status,
+			'status' => $this->input->get('status'),
+			'query_string' => http_build_query($this->input->get()),
+			'rows' => $rows,
+			'medias' => (object)$medias,
+			'selecionador' => $selecionador,
+			'depto' => $depto,
+			'area' => $area,
+			'selecionadores' => ['' => 'Todos'] + array_column($sqlSelecionador, 'nome', 'nome'),
+			'deptos' => ['' => 'Todos'] + array_column($sqlDeptos, 'nome', 'id'),
+			'areas' => ['' => 'Todas'] + $areas,
+			'is_pdf' => $isPdf,
+		];
+		if ($isPdf) {
+			return $this->load->view('requisicao_pessoal_pdf_slas', $data, true);
+		}
+		$this->load->view('requisicao_pessoal_relatorio_slas', $data);
+	}
+
+	public function pdf_slas()
+	{
+		ini_set('max_execution_time', '-1');
+		ini_set('memory-limit', '-1');
+
+		$this->load->library('m_pdf');
+
+		$stylesheet = 'table.cabecalho thead th { font-size: 14px; padding: 5px; text-align: center; font-weight: normal; }';
+		$stylesheet .= 'table.cabecalho tbody tr { border-width: 5px; border-color: #ddd; } ';
+		$stylesheet .= 'table.cabecalho tbody tr th { font-size: 12px; padding: 2px; } ';
+		$stylesheet .= 'table.cabecalho tbody td { font-size: 13px; padding: 1px; border-top: 1px solid #ddd; }';
+		$stylesheet .= 'table.cabecalho tbody td strong { font-weight: bold; } ';
+
+		$stylesheet .= 'table.slas thead th { font-size: 12px; padding: 5px; border-bottom: 2px solid #ddd; }';
+		$stylesheet .= 'table.slas thead tr.active td { background-color: #e5e5e5; }';
+		$stylesheet .= 'table.slas tbody td { font-size: 12px; padding: 5px; border-top: 1px solid #ddd; }';
+
+		$this->m_pdf->pdf->setTopMargin(70);
+		$this->m_pdf->pdf->AddPage('L');
+		$this->m_pdf->pdf->writeHTML($stylesheet, 1);
+		$this->m_pdf->pdf->writeHTML($this->relatorio_slas(true));
+
+		$nome = 'Relatório SLAs de Recrutamento e Seleção';
 
 		$this->m_pdf->pdf->Output($nome . '.pdf', 'D');
 	}
