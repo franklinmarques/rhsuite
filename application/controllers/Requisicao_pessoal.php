@@ -368,6 +368,20 @@ class Requisicao_pessoal extends MY_Controller
 			}
 			$filtro['requisitantes'] = ['' => 'selecione...'];
 		}
+		if (in_array($idDepto, [16, null]) and in_array($idArea, [71, null]) and in_array($idSetor, [146, null])) {
+			$qb->group_start();
+			$qb->where('a.id_depto', $idDepto);
+			$qb->where('a.id_area', $idArea);
+			$qb->where('a.id_setor', $idSetor);
+			$qb->or_where_in('a.email', [
+				'nathany.santos@ame-sp.org.br',
+				'vitoria.regia@ame-sp.org.br',
+				'juliana.torres@ame-sp.org.br',
+				'Lady.manco@ame-sp.org.br',
+				'alessandra.tenorio@ame-sp.org.br',
+			]);
+			$qb->group_end();
+		}
 		$requisitantes = $qb
 			->group_by('a.id')
 			->order_by('a.nome', 'asc')
@@ -1210,6 +1224,9 @@ PIS (2)';
 		if ($data['tipo_vaga'] == 'I' and is_null($data['id_funcao']) or $data['tipo_vaga'] == 'E' and is_null($data['funcao_externa'])) {
 			exit(json_encode(['erro' => 'A função é obrigatório.']));
 		}
+		if (strlen($data['numero_vagas']) == 0) {
+			exit(json_encode(['erro' => 'O número de vagas é obrigatório.']));
+		}
 		if (isset($data['vagas_deficiente'])) {
 			$data['vagas_deficiente'] = 1;
 		} else {
@@ -1250,7 +1267,7 @@ PIS (2)';
 		} else {
 			$data['data_entrevista_gestor'] = null;
 		}
-		if ($data['data_parecer_final_gestor']) {
+		if (!empty($data['data_parecer_final_gestor'])) {
 			$data['data_parecer_final_gestor'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_parecer_final_gestor'])));
 		} else {
 			$data['data_parecer_final_gestor'] = null;
@@ -1265,7 +1282,7 @@ PIS (2)';
 		} else {
 			$data['data_envio_docs_exame_medico'] = null;
 		}
-		if ($data['data_contratacao_admisssao']) {
+		if (!empty($data['data_contratacao_admisssao'])) {
 			$data['data_contratacao_admisssao'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_contratacao_admisssao'])));
 		} else {
 			$data['data_contratacao_admisssao'] = null;
@@ -1516,6 +1533,9 @@ PIS (2)';
 //		if (strlen($data['cargo_funcao_alternativo']) == 0) {
 //			$data['cargo_funcao_alternativo'] = null;
 //		}
+		if (strlen($data['numero_vagas']) == 0) {
+			exit(json_encode(['erro' => 'O número de vagas é obrigatório.']));
+		}
 		if (isset($data['vagas_deficiente'])) {
 			$data['vagas_deficiente'] = 1;
 		} else {
@@ -1556,9 +1576,9 @@ PIS (2)';
 		} else {
 			$data['data_entrevista_gestor'] = null;
 		}
-		if ($data['data_parecer_final_gestor']) {
+		if (!empty($data['data_parecer_final_gestor'])) {
 			$data['data_parecer_final_gestor'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_parecer_final_gestor'])));
-		} else {
+		} elseif (array_key_exists('data_parecer_final_gestor', $data)) {
 			$data['data_parecer_final_gestor'] = null;
 		}
 		if ($data['data_aprovacao_candidato']) {
@@ -1571,9 +1591,9 @@ PIS (2)';
 		} else {
 			$data['data_envio_docs_exame_medico'] = null;
 		}
-		if ($data['data_contratacao_admisssao']) {
+		if (!empty($data['data_contratacao_admisssao'])) {
 			$data['data_contratacao_admisssao'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_contratacao_admisssao'])));
-		} else {
+		} elseif (array_key_exists('data_contratacao_admissao', $data)) {
 			$data['data_contratacao_admisssao'] = null;
 		}
 		if ($data['previsao_inicio']) {

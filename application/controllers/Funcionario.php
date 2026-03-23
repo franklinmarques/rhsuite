@@ -1434,6 +1434,7 @@ class Funcionario extends MY_Controller
 	{
 		$funcionario = $this->db
 			->select('depto, area, cargo, observacoes_avaliacao_exp')
+			->select("DATE_FORMAT(data_admissao, '%d/%m/%Y') AS data_admissao", false)
 			->where('id', $idUsuario)
 			->get('usuarios')
 			->row();
@@ -1513,6 +1514,7 @@ class Funcionario extends MY_Controller
 		$data['tipo'] = '2';
 		$data['data_inicio'] = '';
 		$data['data_termino'] = '';
+		$data['data_admissao'] = $funcionario->data_admissao;
 		$data['observacoes_avaliacao_exp'] = $funcionario->observacoes_avaliacao_exp;
 		$modelos = $this->db
 			->where_in('tipo', ['P', 'M', 'A', 'D', 'S'])

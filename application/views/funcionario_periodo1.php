@@ -88,7 +88,7 @@
 			<div class="modal-header">
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span>
 				</button>
-				<h3 class="modal-title">Formulario de Período de Experiência</h3>
+				<h3 class="modal-title">Formulário de Período de Experiência</h3>
 			</div>
 			<div class="modal-body form">
 				<div class="row">
@@ -172,11 +172,11 @@
 								<div class="col-md-6">
 									<?= form_dropdown('id_modelo', $id_modelo, '', 'class="form-control"') ?>
 								</div>
-								<label class="control-label col-md-2">Nota de corte</label>
+								<!--<label class="control-label col-md-2">Nota de corte</label>
 								<div class="col-md-2">
 									<input name="nota_corte" id="nota_corte" class="form-control" type="number">
 									<span class="help-block"></span>
-								</div>
+								</div>-->
 							</div>
 						<?php else: ?>
 							<input type="hidden" value="" name="id"/>
@@ -187,11 +187,11 @@
 								<div class="col-md-6">
 									<?= form_dropdown('id_avaliado', $colaboradores, '', 'id="id_avaliado" class="form-control"') ?>
 								</div>
-								<label class="control-label col-md-2">Nota de corte</label>
+								<!--<label class="control-label col-md-2">Nota de corte</label>
 								<div class="col-md-2">
 									<input name="nota_corte" id="nota_corte" class="form-control" type="number">
 									<span class="help-block"></span>
-								</div>
+								</div>-->
 							</div>
 						<?php endif; ?>
 						<?php if ($tipo == '2'): ?>
@@ -208,37 +208,51 @@
 								</div>
 							</div>
 						<?php endif; ?>
-						<div class="row form-group avaliador">
+						<fieldset class="row form-group avaliador">
+							<legend>1&ordf; Avaliação</legend>
 							<input type="hidden" value="" name="id_avaliador[]"/>
-							<label class="control-label col-md-2">Avaliador(a) 1</label>
+							<label class="control-label col-md-1">Avaliador(a)</label>
 							<div class="col-md-6">
 								<?= form_dropdown('avaliador[]', $colaboradores, '', 'class="form-control"') ?>
 							</div>
-							<label class="control-label col-md-2">Data 1&ordf; avaliação</label>
+							<label class="control-label col-md-1">Data</label>
 							<div class="col-md-2">
 								<input name="data_avaliacao[]" placeholder="dd/mm/aaaa"
 									   class="data form-control data_avaliacao text-center" type="text">
 								<span class="help-block"></span>
 							</div>
-						</div>
-						<div class="row form-group avaliador">
+							<label class="control-label col-md-1">Intervalo</label>
+							<div class="col-md-1">
+								<input name="intervalo_avaliacao[]" class="form-control intervalo text-center"
+									   type="text">
+								<span class="help-block"></span>
+							</div>
+						</fieldset>
+						<fieldset class="row form-group avaliador">
+							<legend>2&ordf; Avaliação</legend>
 							<input type="hidden" value="" name="id_avaliador[]"/>
-							<label class="control-label col-md-2">Avaliador(a) 2</label>
+							<label class="control-label col-md-1">Avaliador(a)</label>
 							<div class="col-md-6">
 								<?= form_dropdown('avaliador[]', $colaboradores, '', 'class="form-control"') ?>
 							</div>
-							<label class="control-label col-md-2">Data 2&ordf; avaliação</label>
+							<label class="control-label col-md-1">Data</label>
 							<div class="col-md-2">
 								<input name="data_avaliacao[]" placeholder="dd/mm/aaaa"
 									   class="data form-control data_avaliacao text-center" type="text">
 								<span class="help-block"></span>
 							</div>
-						</div>
+							<label class="control-label col-md-1">Intervalo</label>
+							<div class="col-md-1">
+								<input name="intervalo_avaliacao[]" class="form-control intervalo text-center"
+									   type="text">
+								<span class="help-block"></span>
+							</div>
+						</fieldset>
 						<!--<div class="row form-group avaliador">
 							<input type="hidden" value="" name="id_avaliador[]"/>
 							<label class="control-label col-md-2">Avaliador(a) 3</label>
 							<div class="col-md-6">
-								<?php /*= form_dropdown('avaliador[]', $colaboradores, '', 'class="form-control"') */?>
+								<?php /*= form_dropdown('avaliador[]', $colaboradores, '', 'class="form-control"') */ ?>
 							</div>
 							<label class="control-label col-md-2">Data 3&ordf; avaliação</label>
 							<div class="col-md-2">
@@ -324,17 +338,59 @@
 
 	$('#form_periodo #data_atividades').on('change', function () {
 		const str = this.value.split('/');
-		var date = new Date(this.value.replace(/(\d{2})\/(\d{2})\/(\d{4})/, '$2/$1/$3'));
+		const date = new Date(this.value.replace(/(\d{2})\/(\d{2})\/(\d{4})/, '$2/$1/$3'));
 		if ((isNaN(date.getDate()) || parseInt(str[0]) !== date.getDate())) {
 			$('#form_periodo .data_avaliacao').val('');
 			return false;
 		}
-		date.setDate(date.getDate() + 25);
-		$('#form_periodo .data_avaliacao:eq(0)').val(('0' + date.getDate()).slice(-2) + '/' + ('0' + (date.getMonth() + 1)).slice(-2) + '/' + date.getFullYear());
-		date.setDate(date.getDate() + 25);
-		$('#form_periodo .data_avaliacao:eq(1)').val(('0' + date.getDate()).slice(-2) + '/' + ('0' + (date.getMonth() + 1)).slice(-2) + '/' + date.getFullYear());
-		date.setDate(date.getDate() + 20);
-		$('#form_periodo .data_avaliacao:eq(2)').val(('0' + date.getDate()).slice(-2) + '/' + ('0' + (date.getMonth() + 1)).slice(-2) + '/' + date.getFullYear());
+		const intervalo1 = parseInt($('#form_periodo .intervalo:eq(0)').val());
+		const date1 = date;
+		date1.setDate(date.getDate() + (isNaN(intervalo1) ? 0 : intervalo1));
+		$('#form_periodo .data_avaliacao:eq(0)').val(('0' + date1.getDate()).slice(-2) + '/' + ('0' + (date1.getMonth() + 1)).slice(-2) + '/' + date1.getFullYear());
+		const intervalo2 = parseInt($('#form_periodo .intervalo:eq(1)').val());
+		const date2 = date;
+		date2.setDate(date.getDate() + (isNaN(intervalo2) ? 0 : intervalo2));
+		$('#form_periodo .data_avaliacao:eq(1)').val(('0' + date2.getDate()).slice(-2) + '/' + ('0' + (date2.getMonth() + 1)).slice(-2) + '/' + date2.getFullYear());
+	});
+
+	$('#form_periodo .intervalo').on('change', function () {
+		const str_data_atividades = $('#form_periodo #data_atividades').val();
+		const arr_data_atividades = str_data_atividades.split('/');
+		const data_atividades = new Date(str_data_atividades.replace(/(\d{2})\/(\d{2})\/(\d{4})/, '$2/$1/$3'));
+
+		if ((isNaN(data_atividades.getDate()) || parseInt(arr_data_atividades[0]) !== data_atividades.getDate())) {
+			$('#form_periodo .data_avaliacao').val('');
+			return false;
+		}
+		const intervalo1 = parseInt($('#form_periodo .intervalo:eq(0)').val());
+		if (!isNaN(intervalo1) || intervalo1 > data_atividades.getDate()) {
+			const data_avaliacao1 = data_atividades;
+			data_avaliacao1.setDate(data_atividades.getDate() + intervalo1);
+			$('#form_periodo .data_avaliacao:eq(0)').val(('0' + data_avaliacao1.getDate()).slice(-2) + '/' + ('0' + (data_avaliacao1.getMonth() + 1)).slice(-2) + '/' + data_avaliacao1.getFullYear());
+		}
+		const intervalo2 = parseInt($('#form_periodo .intervalo:eq(1)').val());
+		if (!isNaN(intervalo2) || intervalo2 > data_atividades.getDate()) {
+			const data_avaliacao2 = data_atividades;
+			data_avaliacao2.setDate(data_atividades.getDate() + intervalo2);
+			$('#form_periodo .data_avaliacao:eq(1)').val(('0' + data_avaliacao2.getDate()).slice(-2) + '/' + ('0' + (data_avaliacao2.getMonth() + 1)).slice(-2) + '/' + data_avaliacao2.getFullYear());
+		}
+	});
+
+	$('#form_periodo .data_avaliacao').on('change', function () {
+		const data = this.value.split('/');
+		const data_avaliacao = new Date(this.value.replace(/(\d{2})\/(\d{2})\/(\d{4})/, '$2/$1/$3'));
+
+		const index = $(this).index('.data_avaliacao');
+
+		const str_data_atividades = $('#form_periodo #data_atividades').val();
+		const data_atividades = new Date(str_data_atividades.replace(/(\d{2})\/(\d{2})\/(\d{4})/, '$2/$1/$3'));
+
+		if (!isNaN(data_avaliacao.getDate()) && !isNaN(data_atividades.getDate())) {
+			const oneDay = 1000 * 60 * 60 * 24;
+			const differenceMs = data_avaliacao.getTime() - data_atividades.getTime();
+			const intervalo = Math.round(differenceMs / oneDay);
+			$('#form_periodo .intervalo:eq(' + index + ')').val(intervalo);
+		}
 	});
 
 	$('#form_periodo #id_avaliado').on('change', function () {
@@ -353,9 +409,9 @@
 		avaliador2 = $(this).val();
 	});
 
-	$('#form_periodo .avaliador:eq(2) select[name="avaliador[]"]').on('change', function () {
-		avaliador3 = $(this).val();
-	});
+	// $('#form_periodo .avaliador:eq(2) select[name="avaliador[]"]').on('change', function () {
+	// 	avaliador3 = $(this).val();
+	// });
 
 	$('#modal_periodo .filtro').on('change', function () {
 		montarEstruturaPeriodo();
@@ -476,6 +532,7 @@
 		} else {
 			$('#form_periodo input[type="hidden"]:not([name="id_modelo"], [name="id_avaliacao"])').val(''); // reset hidden input form on modals
 		}
+		$('#form_periodo input[name="data_atividades"]').val('<?= $data_admissao ?>');
 		$('.form-group').removeClass('has-error'); // clear error class
 		$('.help-block').empty(); // clear error string
 		$('#modal_periodo').modal('show');
@@ -509,6 +566,7 @@
 					$('#form_periodo .avaliador:eq(' + index + ') input[name="id_avaliador[]"]').val(field.id);
 					$('#form_periodo .avaliador:eq(' + index + ') select[name="avaliador[]"]').val(field.id_avaliador);
 					$('#form_periodo .avaliador:eq(' + index + ') input[name="data_avaliacao[]"]').val(field.data_avaliacao);
+					$('#form_periodo .avaliador:eq(' + index + ') input[name="intervalo_avaliacao[]"]').val(field.intervalo_avaliacao);
 				});
 				$('.filtro').val('');
 				avaliado = $('#form_periodo #id_avaliado').val();

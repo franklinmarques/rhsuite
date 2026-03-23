@@ -10,7 +10,7 @@ class AvaliacaoexpAvaliado extends Entity
 		'id_avaliado' => 'int',
 		'id_supervisor' => '?int',
 		'data_atividades' => 'datetime',
-		'nota_corte' => 'int',
+//		'nota_corte' => '?int',
 		'observacoes' => '?string',
 		'id_avaliacao' => '?int',
 	];

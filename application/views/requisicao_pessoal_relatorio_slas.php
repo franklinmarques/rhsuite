@@ -110,33 +110,34 @@
 			</div>
 			<br>
 			<br>
-
+			feat: adicionar filtro para papéis em usuários
+			fix: corrigir inclusão de pré-inscrição no menu
 			<table class="table table-condensed table-bordered">
 				<thead>
 				<tr class="active">
 					<th colspan="2">Medias >></th>
-					<th class="text-center"><?= $medias->dias_processo_seletivo ?></th>
+<!--					<th class="text-center">--><?php //= $medias->dias_processo_seletivo ?><!--</th>-->
 					<th class="text-center"><?= $medias->dias_inicio_triagem ?></th>
 					<th class="text-center"><?= $medias->dias_entrevistas_candidatos ?></th>
 					<th class="text-center"><?= $medias->dias_envio_parecer_gestor ?></th>
 					<th class="text-center"><?= $medias->dias_entrevista_gestor ?></th>
-					<th class="text-center"><?= $medias->dias_parecer_final_gestor ?></th>
+<!--					<th class="text-center">--><?php //= $medias->dias_parecer_final_gestor ?><!--</th>-->
 					<th class="text-center"><?= $medias->dias_aprovacao_candidato ?></th>
 					<th class="text-center"><?= $medias->dias_envio_docs_exame_medico ?></th>
-					<th class="text-center"><?= $medias->dias_contratacao_admisssao ?></th>
+<!--					<th class="text-center">--><?php //= $medias->dias_contratacao_admisssao ?><!--</th>-->
 				</tr>
 				<tr class="active">
 					<th class="text-right">Req.</th>
 					<th class="text-center">Abertura RP</th>
-					<th class="text-center">Alinhamento perfil</th>
+<!--					<th class="text-center">Alinhamento perfil</th>-->
 					<th class="text-center">Início triagem</th>
 					<th class="text-center">Entrevistas R&S</th>
 					<th class="text-center">Envio parecer gestor</th>
 					<th class="text-center">Entrevista gestor</th>
-					<th class="text-center">Parecer final gestor</th>
+<!--					<th class="text-center">Parecer final gestor</th>-->
 					<th class="text-center">Aprovação</th>
 					<th class="text-center">Envio docs. + exame admissão</th>
-					<th class="text-center">Contratação</th>
+<!--					<th class="text-center">Contratação</th>-->
 				</tr>
 				</thead>
 				<tbody>
@@ -145,15 +146,15 @@
 						<tr>
 							<td class="text-right"><?= $row->id ?></td>
 							<td class="text-center"><?= $row->data_abertura_de ?></td>
-							<td class="text-center"><?= $row->dias_processo_seletivo ?></td>
+<!--							<td class="text-center">--><?php //= $row->dias_processo_seletivo ?><!--</td>-->
 							<td class="text-center"><?= $row->dias_inicio_triagem ?></td>
 							<td class="text-center"><?= $row->dias_entrevistas_candidatos ?></td>
 							<td class="text-center"><?= $row->dias_envio_parecer_gestor ?></td>
 							<td class="text-center"><?= $row->dias_entrevista_gestor ?></td>
-							<td class="text-center"><?= $row->dias_parecer_final_gestor ?></td>
+<!--							<td class="text-center">--><?php //= $row->dias_parecer_final_gestor ?><!--</td>-->
 							<td class="text-center"><?= $row->dias_aprovacao_candidato ?></td>
 							<td class="text-center"><?= $row->dias_envio_docs_exame_medico ?></td>
-							<td class="text-center"><?= $row->dias_contratacao_admisssao ?></td>
+<!--							<td class="text-center">--><?php //= $row->dias_contratacao_admisssao ?><!--</td>-->
 						</tr>
 					<?php endforeach; ?>
 				<?php else: ?>

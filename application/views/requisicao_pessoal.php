@@ -72,15 +72,15 @@
 											autocomplete="off">
 										<option value="">Todos</option>
 										<option value="1">1. Abertura da vaga pelo solicitante</option>
-										<option value="2">2. Validação e alinhamento do perfil</option>
-										<option value="3">3. Início da triagem</option>
-										<option value="4">4. Entrevistas com candidatos</option>
-										<option value="5">5. Envio do parecer ao gestor</option>
-										<option value="6">6. Entrevista com gestor</option>
-										<option value="7">7. Parecer final do gestor</option>
-										<option value="8">8. Aprovação</option>
-										<option value="9">9. Envio de documentos e exame médico</option>
-										<option value="10">10. Contratação/admissão</option>
+										<!--										<option value="2">2. Validação e alinhamento do perfil</option>-->
+										<option value="3">2. Início da triagem</option>
+										<option value="4">3. Entrevistas com candidatos</option>
+										<option value="5">4. Envio do parecer ao gestor</option>
+										<option value="6">5. Entrevista com gestor</option>
+										<!--										<option value="7">7. Parecer final do gestor</option>-->
+										<option value="8">6. Aprovação</option>
+										<option value="9">7. Envio de documentos e exame médico</option>
+										<!--										<option value="10">10. Contratação/admissão</option>-->
 										<option value="11">Faturamento</option>
 										<option value="12">Processo finalizado</option>
 									</select>
@@ -284,15 +284,15 @@
 										<div class="col-md-4">
 											<select name="estagio" class="form-control">
 												<option value="1">1. Abertura da vaga pelo solicitante</option>
-												<option value="2">2. Validação e alinhamento do perfil</option>
-												<option value="3">3. Início da triagem</option>
-												<option value="4">4. Entrevistas com candidatos</option>
-												<option value="5">5. Envio do parecer ao gestor</option>
-												<option value="6">6. Entrevista com gestor</option>
-												<option value="7">7. Parecer final do gestor</option>
-												<option value="8">8. Aprovação</option>
-												<option value="9">9. Envio de documentos e exame médico</option>
-												<option value="10">10. Contratação/admissão</option>
+												<!--												<option value="2">2. Validação e alinhamento do perfil</option>-->
+												<option value="3">2. Início da triagem</option>
+												<option value="4">3. Entrevistas com candidatos</option>
+												<option value="5">4. Envio do parecer ao gestor</option>
+												<option value="6">5. Entrevista com gestor</option>
+												<!--												<option value="7">7. Parecer final do gestor</option>-->
+												<option value="8">6. Aprovação</option>
+												<option value="9">7. Envio de documentos e exame médico</option>
+												<!--												<option value="10">10. Contratação/admissão</option>-->
 												<option value="11">Faturamento</option>
 												<option value="12">Processo finalizado</option>
 											</select>
@@ -311,7 +311,7 @@
 								<?php endif; ?>
 								<?php if ($id_depto === '7' or $depto === 'Gestão de Pessoas' or $tipo === 'empresa'): ?>
 									<div class="row form-group gestao_pessoas">
-										<label class="control-label col-md-3">Data início processo seletivo</label>
+										<!--<label class="control-label col-md-3">Data início processo seletivo</label>
 										<div class="col-md-2">
 											<input name="data_processo_seletivo" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data datas_estagio gestao_pessoas"
@@ -320,8 +320,8 @@
 										<div class="col-sm-1">
 											<input id="dias_ate_processo_seletivo" class="form-control text-center"
 												   readonly title="Nº de dias a partir da abertura de RP">
-										</div>
-										<label class="control-label col-md-2">Início triagem</label>
+										</div>-->
+										<label class="control-label col-md-3">Início triagem</label>
 										<div class="col-md-2">
 											<input name="data_inicio_triagem" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data datas_estagio gestao_pessoas"
@@ -331,9 +331,7 @@
 											<input id="dias_ate_inicio_triagem" class="form-control text-center"
 												   readonly title="Nº de dias a partir da abertura de RP">
 										</div>
-									</div>
-									<div class="row form-group gestao_pessoas">
-										<label class="control-label col-md-3">Entrevistas candidatos</label>
+										<label class="control-label col-md-2">Entrevistas candidatos</label>
 										<div class="col-md-2">
 											<input name="data_entrevistas_candidatos" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data datas_estagio gestao_pessoas"
@@ -343,7 +341,9 @@
 											<input id="dias_ate_entrevistas_candidatos" class="form-control text-center"
 												   readonly title="Nº de dias a partir da abertura de RP">
 										</div>
-										<label class="control-label col-md-2">Envio parecer gestor</label>
+									</div>
+									<div class="row form-group gestao_pessoas">
+										<label class="control-label col-md-3">Envio parecer gestor</label>
 										<div class="col-md-2">
 											<input name="data_envio_parecer_gestor" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data datas_estagio gestao_pessoas"
@@ -353,9 +353,7 @@
 											<input id="dias_ate_envio_parecer_gestor" class="form-control text-center"
 												   readonly title="Nº de dias a partir da abertura de RP">
 										</div>
-									</div>
-									<div class="row form-group gestao_pessoas">
-										<label class="control-label col-md-3">Entrevistas com gestor</label>
+										<label class="control-label col-md-2">Entrevistas com gestor</label>
 										<div class="col-md-2">
 											<input name="data_entrevista_gestor" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data datas_estagio gestao_pessoas"
@@ -365,7 +363,9 @@
 											<input id="dias_ate_entrevista_gestor" class="form-control text-center"
 												   readonly title="Nº de dias a partir da abertura de RP">
 										</div>
-										<label class="control-label col-md-2">Parecer final gestor</label>
+									</div>
+									<!--<div class="row form-group gestao_pessoas">
+										 <label class="control-label col-md-2">Parecer final gestor</label>
 										<div class="col-md-2">
 											<input name="data_parecer_final_gestor" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data datas_estagio gestao_pessoas"
@@ -375,7 +375,7 @@
 											<input id="dias_ate_parecer_final_gestor" class="form-control text-center"
 												   readonly title="Nº de dias a partir da abertura de RP">
 										</div>
-									</div>
+										</div>-->
 									<div class="row form-group gestao_pessoas">
 										<label class="control-label col-md-3">Aprovação candidato</label>
 										<div class="col-md-2">
@@ -400,7 +400,7 @@
 										</div>
 									</div>
 									<div class="row form-group gestao_pessoas">
-										<label class="control-label col-md-3">Contratação/admissão</label>
+										<!--<label class="control-label col-md-3">Contratação/admissão</label>
 										<div class="col-md-2">
 											<input name="data_contratacao_admisssao" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data datas_estagio gestao_pessoas"
@@ -409,8 +409,8 @@
 										<div class="col-sm-1">
 											<input id="dias_ate_contratacao_admisssao" class="form-control text-center"
 												   readonly title="Nº de dias a partir da abertura de RP">
-										</div>
-										<label class="control-label col-md-2">Data fechamento RP</label>
+										</div>-->
+										<label class="control-label col-md-3">Data fechamento RP</label>
 										<div class="col-md-2">
 											<input name="data_fechamento" placeholder="dd/mm/aaaa"
 												   class="form-control text-center data datas_estagio gestao_pessoas"
@@ -419,6 +419,19 @@
 										<div class="col-sm-1">
 											<input id="dias_ate_fechamento" class="form-control text-center" readonly
 												   title="Nº de dias a partir da abertura de RP">
+										</div>
+										<label class="control-label col-md-2">Data suspensão RP</label>
+										<div class="col-md-2">
+											<input name="data_suspensao" placeholder="dd/mm/aaaa"
+												   class="form-control text-center data gestao_pessoas" type="text">
+										</div>
+									</div>
+									<div class="row form-group gestao_pessoas">
+										<label class="control-label col-md-3">Data cancelamento RP</label>
+										<div class="col-md-2">
+											<input name="data_cancelamento"
+												   class="form-control text-center data gestao_pessoas"
+												   type="text" placeholder="dd/mm/aaaa">
 										</div>
 									</div>
 									<!--<div class="row form-group gestao_pessoas">
@@ -433,20 +446,10 @@
 											<input name="dias_ativos" id="dias_ativos" class="form-control numero"
 												   type="text">
 										</div>
-									</div>-->
-									<div class="row form-group gestao_pessoas">
-										<label class="control-label col-md-3">Data suspensão RP</label>
-										<div class="col-md-2">
-											<input name="data_suspensao" placeholder="dd/mm/aaaa"
-												   class="form-control text-center data gestao_pessoas" type="text">
-										</div>
-										<label class="control-label col-md-3">Data cancelamento RP</label>
-										<div class="col-md-2">
-											<input name="data_cancelamento"
-												   class="form-control text-center data gestao_pessoas"
-												   type="text" placeholder="dd/mm/aaaa">
-										</div>
 									</div>
+									<div class="row form-group gestao_pessoas">
+
+									</div>-->
 								<?php else: ?>
 									<input type="hidden" name="data_processo_seletivo">
 									<input type="hidden" name="data_inicio_triagem">

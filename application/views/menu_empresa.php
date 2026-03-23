@@ -475,7 +475,7 @@ $usuariox = $this->db->get('usuarios')->row();
 					</li>
 				<?php endif; ?>
 
-				<?php if (isset($hash_acesso['DM']) or in_array($usuariox->nivel_acesso, [0, 7, 8, 9, 10, 18, 19])): ?>
+				<?php /*if (isset($hash_acesso['DM']) or in_array($usuariox->nivel_acesso, [0, 7, 8, 9, 10, 18, 19])): */?><!--
 					<li class="sub-menu">
 						<a href="javascript:;">
 							<i class="fa fa-truck"></i>
@@ -483,31 +483,31 @@ $usuariox = $this->db->get('usuarios')->row();
 						</a>
 						<ul class="sub">
 							<li>
-								<a href="<?= site_url('dimensionamento/estruturas'); ?>">Estrutura X
+								<a href="<?php /*= site_url('dimensionamento/estruturas'); */?>">Estrutura X
 									Processos</a>
 							</li>
 							<li>
-								<a href="<?= site_url('dimensionamento/equipes'); ?>" target="_blank">Gerenciar
+								<a href="<?php /*= site_url('dimensionamento/equipes'); */?>" target="_blank">Gerenciar
 									Equipes</a>
 							</li>
 							<li>
-								<a href="<?= site_url('dimensionamento/crono_analises'); ?>">Crono Análises</a>
+								<a href="<?php /*= site_url('dimensionamento/crono_analises'); */?>">Crono Análises</a>
 							</li>
 							<li>
-								<a href="<?= site_url('dimensionamento/plano_trabalho'); ?>">Plano de
+								<a href="<?php /*= site_url('dimensionamento/plano_trabalho'); */?>">Plano de
 									trabalho</a>
 							</li>
-							<!--<li>
-                                <a href="<?php /*echo site_url('dimensionamento/demo/supervisorio'); */ ?>">Demo
+							<li>
+                                <a href="<?php /*echo site_url('dimensionamento/demo/supervisorio'); */?>">Demo
                                     Supervisório</a>
                             </li>
                             <li>
-                                <a href="<?php /*echo site_url('dimensionamento/demo/vista_geral'); */ ?>">Demo
+                                <a href="<?php /*echo site_url('dimensionamento/demo/vista_geral'); */?>">Demo
                                     Vista Geral</a>
-                            </li>-->
+                            </li>
 						</ul>
 					</li>
-				<?php endif; ?>
+				--><?php /*endif; */?>
 
 				<?php if ($this->session->userdata('empresa') == 78): ?>
 					<li class="sub-menu">
@@ -580,16 +580,16 @@ $usuariox = $this->db->get('usuarios')->row();
 						</ul>
 					</li>
 
-					<li class="sub-menu">
-						<a href="javascript:;"<?php echo(strstr($this->uri->uri_string(), '/', true) === 'cdh' ? ' class="active"' : ''); ?>>
+					<!--<li class="sub-menu">
+						<a href="javascript:;"<?php /*echo(strstr($this->uri->uri_string(), '/', true) === 'cdh' ? ' class="active"' : ''); */?>>
 							<i class="fa fa-history"></i>
 							<span>Gestão Operacional CDH</span>
 						</a>
 						<ul class="sub">
-							<li><a href="<?= site_url('manutencao'); ?>">Gerenciar apontamentos</a></li>
-							<li><a href="<?= site_url('manutencao'); ?>">Requisição de pessoal</a></li>
+							<li><a href="<?php /*= site_url('manutencao'); */?>">Gerenciar apontamentos</a></li>
+							<li><a href="<?php /*= site_url('manutencao'); */?>">Requisição de pessoal</a></li>
 						</ul>
-					</li>
+					</li>-->
 
 					<li class="sub-menu">
 						<a href="javascript:;"<?php echo(in_array($this->uri->rsegment(1), array('icom/sessoes_libras')) ? ' class="active"' : ''); ?>>
@@ -660,27 +660,27 @@ $usuariox = $this->db->get('usuarios')->row();
                         </ul>
                     </li>-->
 
-					<li class="sub-menu">
-						<a href="javascript:;"<?php echo(in_array($this->uri->rsegment(1), array('admfin/apontamento')) ? ' class="active"' : ''); ?>>
+					<!--<li class="sub-menu">
+						<a href="javascript:;"<?php /*echo(in_array($this->uri->rsegment(1), array('admfin/apontamento')) ? ' class="active"' : ''); */?>>
 							<i class="fa fa-history"></i>
 							<span>Gestão Operacional ADM-FIN</span>
 						</a>
 						<ul class="sub">
-							<li><a href="<?= site_url('manutencao'); ?>">Gerenciar apontamentos</a></li>
-							<li><a href="<?= site_url('manutencao'); ?>">Requisição de pessoal</a></li>
+							<li><a href="<?php /*= site_url('manutencao'); */?>">Gerenciar apontamentos</a></li>
+							<li><a href="<?php /*= site_url('manutencao'); */?>">Requisição de pessoal</a></li>
 						</ul>
-					</li>
+					</li>-->
 
-					<li class="sub-menu">
-						<a href="javascript:;"<?php echo(in_array($this->uri->rsegment(1), array('gexec/apontamento')) ? ' class="active"' : ''); ?>>
+					<!--<li class="sub-menu">
+						<a href="javascript:;"<?php /*echo(in_array($this->uri->rsegment(1), array('gexec/apontamento')) ? ' class="active"' : ''); */?>>
 							<i class="fa fa-history"></i>
 							<span>Gestão Operacional GExec</span>
 						</a>
 						<ul class="sub">
-							<li><a href="<?= site_url('manutencao'); ?>">Gerenciar apontamentos</a></li>
-							<li><a href="<?= site_url('manutencao'); ?>">Requisição de pessoal</a></li>
+							<li><a href="<?php /*= site_url('manutencao'); */?>">Gerenciar apontamentos</a></li>
+							<li><a href="<?php /*= site_url('manutencao'); */?>">Requisição de pessoal</a></li>
 						</ul>
-					</li>
+					</li>-->
 				<?php endif; ?>
 
 				<?php if (isset($hash_acesso['PL'])): ?>

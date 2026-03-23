@@ -11,7 +11,7 @@ class Avaliacaoexp_avaliado_model extends MY_Model
 		'id_avaliado' => 'required|is_natural_no_zero|max_length[11]',
 		'id_supervisor' => 'is_natural_no_zero|max_length[11]',
 		'data_atividades' => 'required|valid_datetime',
-		'nota_corte' => 'required|integer|max_length[2]',
+//		'nota_corte' => 'integer|max_length[2]',
 		'observacoes' => 'max_length[65535]',
 		'id_avaliacao' => 'is_natural_no_zero|max_length[11]',
 	];

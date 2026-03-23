@@ -238,7 +238,7 @@ class Avaliacaoexp_avaliados extends MY_Controller
 
 		$dataAtividades = date('Y-m-d', strtotime(str_replace('/', '-', $this->input->post('data_atividades'))));
 
-		$notaCorte = $this->input->post('nota_corte');
+//		$notaCorte = $this->input->post('nota_corte');
 
 		$dataAvaliacao = $this->input->post('data_avaliacao');
 		$dataFinalPeriodo = $this->input->post('data_final_periodo');
@@ -255,7 +255,7 @@ class Avaliacaoexp_avaliados extends MY_Controller
 				'id_supervisor' => $idSupervisor,
 				'id_avaliacao' => $idAvaliacao,
 				'data_atividades' => $dataAtividades,
-				'nota_corte' => $notaCorte,
+//				'nota_corte' => $notaCorte,
 			];
 
 			$this->db->insert('avaliacao_exp_avaliados', $data);
@@ -347,7 +347,7 @@ class Avaliacaoexp_avaliados extends MY_Controller
 			'id_modelo' => $this->input->post('id_modelo'),
 			'id_avaliado' => $this->input->post('id_avaliado'),
 			'data_atividades' => date('Y-m-d', strtotime(str_replace('/', '-', $this->input->post('data_atividades')))),
-			'nota_corte' => $this->input->post('nota_corte'),
+//			'nota_corte' => $this->input->post('nota_corte'),
 		];
 		if (empty($data['id_modelo'])) {
 			exit(json_encode(['retorno' => 0, 'aviso' => 'O modelo de avaliação não foi encontrado']));
@@ -954,6 +954,7 @@ class Avaliacaoexp_avaliados extends MY_Controller
 			'data_programada_de_2',
 			'data_realizacao_de_2',
 			'status_avaliado_2',
+			'id',
 		];
 		if (is_array($orders = $this->input->get('order'))) {
 			foreach ($orders as $index => $order) {

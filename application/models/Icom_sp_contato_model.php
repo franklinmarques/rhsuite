@@ -12,7 +12,7 @@ class Icom_sp_contato_model extends MY_Model
 		'nome_responsavel' => 'required|max_length[255]',
 		'nome_empresa' => 'required|max_length[255]',
 		'telefone' => 'max_length[100]',
-		'email' => 'required|valid_email',
+		'email' => 'required',
 		'motivo_ligacao' => 'required|max_length[65535]',
 		'agente_comercial' => 'max_length[255]',
 		'possui_interesse' => 'exact_length[1]',

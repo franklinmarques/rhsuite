@@ -400,12 +400,13 @@
 
 	function imprimirLista() {
 		let search = $('#busca').serialize();
+		let orders = [];
 		const currentOrder = table.order();
 		if (currentOrder.length > 0) {
-			search += '&';
 			currentOrder.forEach(function (item) {
-				search += ('order[' + item[0] + ']=' + item[1]);
+				orders.push(('order[' + item[0] + ']=' + item[1]));
 			})
+			search += orders.join('&');
 		}
 		if (search.length > 0) {
 			search = '/q?' + search;
