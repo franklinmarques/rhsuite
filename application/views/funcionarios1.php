@@ -25,8 +25,8 @@
 									<div class="col-sm-6 col-sm-offset-2 controls">
 										<p><label class="control-label"></label></p>
 										<input type="text" name="busca"
-											   placeholder="Buscar nome, e-mail, matrícula, código PJ ou município..."
-											   class="form-control input-sm"/>
+										       placeholder="Buscar nome, e-mail, matrícula, código PJ ou município..."
+										       class="form-control input-sm"/>
 									</div>
 									<div class="col-sm-2">
 										<p><label></label></p>
@@ -40,15 +40,15 @@
 										<p><label></label></p>
 										<div class="btn-group">
 											<button type="button" class="btn btn-info brn-sm dropdown-toggle"
-													data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+											        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 												<i class="glyphicon glyphicon-download-alt"></i> Exportar <span
 													class="caret"></span>
 											</button>
 											<ul class="dropdown-menu dropdown-menu-right">
 												<li><a id="pdf" href="<?= site_url('funcionario/pdf') ?>"
-													   target="_blank">Exportar PDF</a></li>
+												       target="_blank">Exportar PDF</a></li>
 												<li><a role="button" data-toggle="modal"
-													   data-target="#modal_export_xlsx">Exportar arquivo Excel</a></li>
+												       data-target="#modal_export_xlsx">Exportar arquivo Excel</a></li>
 											</ul>
 										</div>
 									</div>
@@ -180,7 +180,7 @@
 							<div class="radio">
 								<label>
 									<input type="radio" name="formato_padrao" id="formato_padrao" value="1"
-										   checked> Exportar no formato padrão
+									       checked> Exportar no formato padrão
 								</label>
 							</div>
 							<div class="radio">
@@ -389,10 +389,10 @@
 					<div class="modal-footer">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
 						<button type="button" class="btn btn-default" id="btn_marcar_todos_xlsx"
-								onclick="marcarTodosCamposXlsx();">Marcar todos
+						        onclick="marcarTodosCamposXlsx();">Marcar todos
 						</button>
 						<button type="button" class="btn btn-default" id="btn_desmarcar_todos_xlsx"
-								onclick="desmarcarTodosCamposXlsx();">Desmarcar todos
+						        onclick="desmarcarTodosCamposXlsx();">Desmarcar todos
 						</button>
 						<button type="button" class="btn btn-info" id="btn_exportar_xlsx" onclick="exportarXlsx();">
 							Exportar arquivo Excel
@@ -569,10 +569,19 @@
 
 		$('.filtro').each(function (i, v) {
 			if (v.value.length > 0) {
-				q[i] = v.name + "=" + v.value;
+				if (v.multiple) {
+					let opt = [];
+					Array.from(v.options).forEach(option => {
+						if (option.selected) {
+							opt[option.index] = v.name + "=" + option.value;
+						}
+					});
+					q[i] = opt.filter(v => v.length > 0).join('&');
+				} else {
+					q[i] = v.name + "=" + v.value;
+				}
 			}
 		});
-
 		q = q.filter(function (v) {
 			return v.length > 0;
 		});
@@ -625,7 +634,17 @@
 
 		$('.filtro').each(function (i, v) {
 			if (v.value.length > 0) {
-				q[i] = v.name + "=" + v.value;
+				if (v.multiple) {
+					let opt = [];
+					Array.from(v.options).forEach(option => {
+						if (option.selected) {
+							opt[option.index] = v.name + "=" + option.value;
+						}
+					});
+					q[i] = opt.filter(v => v.length > 0).join('&');
+				} else {
+					q[i] = v.name + "=" + v.value;
+				}
 			}
 		});
 

@@ -81,8 +81,8 @@
 										<option value="8">6. Aprovação</option>
 										<option value="9">7. Envio de documentos e exame médico</option>
 										<!--										<option value="10">10. Contratação/admissão</option>-->
-										<option value="11">Faturamento</option>
-										<option value="12">Processo finalizado</option>
+										<!--										<option value="11">Faturamento</option>-->
+										<!--										<option value="12">Processo finalizado</option>-->
 									</select>
 								</div>
 								<div class="col-md-3">
@@ -293,8 +293,8 @@
 												<option value="8">6. Aprovação</option>
 												<option value="9">7. Envio de documentos e exame médico</option>
 												<!--												<option value="10">10. Contratação/admissão</option>-->
-												<option value="11">Faturamento</option>
-												<option value="12">Processo finalizado</option>
+												<!--												<option value="11">Faturamento</option>-->
+												<!--												<option value="12">Processo finalizado</option>-->
 											</select>
 										</div>
 										<?php if ($id_depto === '7' or $depto === 'Gestão de Pessoas' or $tipo === 'empresa'): ?>
@@ -897,7 +897,7 @@
 									<div class="col-md-2">
 										<?= form_dropdown('id_estado', $estados, '', 'class="form-control" onchange="filtrarCidades();"'); ?>
 									</div>
-									<label class="control-label col-md-1">Município <span
+									<label class="control-label text-nowrap col-md-1">Município <span
 											class="text-danger">*</span></label>
 									<div class="col-md-6">
 										<select name="id_municipio" class="form-control">
@@ -1183,6 +1183,7 @@
 	const tipo_empresa = <?= $tipo == 'empresa' or $aprovadores ? 'true' : 'false'; ?>;
 	const nivel = <?= $nivel == 6 ? 'true' : 'false'; ?>;
 	let id_requisicao;
+	let status_old = '';
 
 	$(document).ready(function () {
 
@@ -1419,6 +1420,10 @@
 			default:
 		}
 
+		if (this.value !== 'F') {
+			$('[name="data_fechamento"], #dias_ate_fechamento').val('');
+		}
+
 		$('#centros_custo').on('change', function () {
 			$('#centro_custo').val(this.value);
 		})
@@ -1428,7 +1433,7 @@
 		// $('#form input[name="data_suspensao"], #form input[name="data_cancelamento"]').prop('disabled', true);
 		if (this.value === 'F') {
 			if ('<?= $id_depto ?>' === '7' || '<?= $depto ?>' === 'Gestão de Pessoas' || '<?= $tipo ?>' === 'empresa') {
-				if ($('[name="data_fechamento"]').val().length === 0) {
+				if ($('[name="data_fechamento"]').val().length === 0 && status_old === 'A') {
 					$('[name="data_fechamento"]').val(moment().format('DD/MM/YYYY'));
 				}
 			}
@@ -1464,7 +1469,7 @@
 			$('#btnAprovarContratacao, #btnAprovarContratacao2').show().prop('disabled', this.value !== 'G');
 			// $('[name="aprovado_por"], [name="data_aprovacao"]').prop('disabled', false);
 		}
-
+		status_old = this.value;
 		$('#form [name="data_abertura"]').trigger('change');
 	});
 
@@ -1737,6 +1742,7 @@
 
 	function addRequisicao() {
 		save_method = 'add';
+		status_old = '';
 		$('#form')[0].reset();
 		$('#form input[type="hidden"]').val('');
 		$('.form-group').removeClass('has-error');
@@ -1832,6 +1838,7 @@
 				// $('[name="data_aprovacao_candidato"]').prop('readonly', data.estagio !== '8');
 				// $('[name="data_envio_docs_exame_medico"]').prop('readonly', data.estagio !== '9');
 				// $('[name="data_contratacao_admisssao"]').prop('readonly', data.estagio !== '10');
+				status_old = $('[name="status"]').val();
 				$('[name="status"]').trigger('change').prop('readonly', input.status_desabilitado);
 				// if (data.tipo_vaga === 'I') {
 				// } else if (data.tipo_vaga === 'E') {

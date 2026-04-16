@@ -2242,7 +2242,11 @@ class Funcionario extends MY_Controller
 			$qb->where_in('id', "(select id_usuario from pdi where status = {$get['pdi']})");
 		}
 		if (isset($get['status'])) {
-			$qb->where('status', $get['status']);
+			if (is_array($get['status'])) {
+				$qb->where_in('status', $get['status']);
+			} else {
+				$qb->where('status', $get['status']);
+			}
 		}
 		if (isset($get['depto'])) {
 			$qb->where('depto', $get['depto']);
@@ -2279,5 +2283,307 @@ class Funcionario extends MY_Controller
 		$this->m_pdf->pdf->writeHTML($this->load->view('funcionarios_pdf', $data, true));
 
 		$this->m_pdf->pdf->Output('Colaboradores.pdf', 'D');
+	}
+
+	public function xlsx()
+	{
+		$colunas = [
+			'nome' => 'Nome',
+			'data_nascimento' => 'Data de Nascimento',
+			'nome_mae' => 'Nome da mãe',
+			'nome_pai' => 'Nome do pai',
+			'rg' => 'RG',
+			'cpf' => 'CPF',
+			'sexo' => 'Sexo',
+			'pis' => 'PIS',
+			'email' => 'E-mail',
+			'cep' => 'CEP',
+			'endereco' => 'Endereço',
+			'numero' => 'Número',
+			'complemento' => 'Complemento',
+			'bairro' => 'Bairro',
+			'cidade' => 'Cidade',
+			'estado' => 'Estado',
+			'telefone' => 'Telefone',
+			'municipio' => 'Município de trabalho',
+			'local_trabalho' => 'Local de trabalho',
+			'matricula' => 'Matrícula',
+			'status' => 'Status',
+			'cargo' => 'Cargo',
+			'funcao' => 'Função',
+			'contrato' => 'Contrato',
+			'centro_custo' => 'Centro de custo',
+			'depto' => 'Departamento',
+			'area' => 'Área',
+			'setor' => 'Setor',
+			'data_admissao' => 'Data de admissão',
+			'data_demissao' => 'Data de demissão',
+			'tipo_demissao' => 'Tipo de demissão',
+		];
+
+		$get = $this->input->get();
+		$formato_padrao = $get['formato_padrao'];
+		if (!$formato_padrao) {
+			$colunas = array_intersect_key($colunas, array_flip($get['coluna']));
+		}
+		$letters = array_slice(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H',
+			'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T',
+			'U', 'V', 'W', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE'], 0, count($colunas));
+		$letters = array_combine(array_keys($colunas), $letters);
+
+		$this->load->library('phpSpreadsheet');
+		$activeSheet = $this->phpspreadsheet->sheet;
+
+		foreach ($colunas as $coluna => $nomeColuna) {
+			$activeSheet->setCellValue($letters[$coluna] . '1', $nomeColuna);
+		}
+
+		$activeSheet->getStyle('A1:' . end($letters) . '1')
+			->applyFromArray([
+				'font' => [
+					'bold' => true,
+				],
+				'fill' => [
+					'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+					'rotation' => 90,
+					'startColor' => [
+						'rgb' => 'ffff00',
+					],
+				],
+			]);
+		foreach (range('A', end($letters)) as $col) {
+			$activeSheet->getColumnDimension($col)->setAutoSize(true);
+		}
+
+		$qb = $this->db;
+		foreach (array_keys($colunas) as $coluna) {
+			if ($coluna == 'estado') {
+				$qb->select('b.uf AS estado');
+			} elseif ($coluna == 'cidade') {
+				$qb->select('c.municipio AS cidade');
+			} else {
+				$qb->select("a.$coluna");
+			}
+		}
+		$qb->join('estados b', 'b.cod_uf = a.id_estado', 'left')
+			->join('municipios c', 'c.cod_mun = a.id_cidade', 'left')
+			->where('a.id_empresa', $this->session->userdata('empresa'));
+		if (isset($get['busca'])) {
+			$qb->like('a.nome', $get['busca'])
+				->or_like('a.email', $get['busca']);
+		}
+		if (isset($get['pdi'])) {
+			$qb->where_in('a.id', "(select id_usuario from pdi where status = {$get['pdi']})");
+		}
+		if (isset($get['status'])) {
+			if (is_array($get['status'])) {
+				$qb->where_in('a.status', $get['status']);
+			} else {
+				$qb->where('a.status', $get['status']);
+			}
+		}
+		if (isset($get['depto'])) {
+			$qb->where('a.depto', $get['depto']);
+		}
+		if (isset($get['area'])) {
+			$qb->where('a.area', $get['area']);
+		}
+		if (isset($get['setor'])) {
+			$qb->where('a.setor', $get['setor']);
+		}
+		if (isset($get['cargo'])) {
+			$qb->where('a.cargo', $get['cargo']);
+		}
+		if (isset($get['funcao'])) {
+			$qb->where('a.funcao', $get['funcao']);
+		}
+		if (isset($get['contrato'])) {
+			$qb->where('a.contrato', $get['contrato']);
+		}
+		if (isset($get['tipo_vinculo'])) {
+			$qb->where('a.tipo_vinculo', $get['tipo_vinculo']);
+		}
+		$data = $qb->order_by(array_key_first($colunas))
+			->get('usuarios a')->result();
+
+		$this->load->model('usuario_model');
+		$sexos = $this->usuario_model::SEXOS;
+		$tiposDemissao = $this->usuario_model::TIPOS_DEMISSAO;
+
+		$line = 2;
+		foreach ($data as $row) {
+			if (!empty($row->nome)) {
+				$activeSheet->setCellValue($letters['nome'] . $line, $row->nome);
+			}
+			if (!empty($row->data_nascimento)) {
+				$activeSheet->setCellValue($letters['data_nascimento'] . $line,
+					\PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($row->data_nascimento)));
+				$activeSheet->getStyle($letters['data_nascimento'] . $line)->getNumberFormat()
+					->setFormatCode(\PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_DATE_DDMMYYYY);
+			}
+			if (!empty($row->nome_mae)) {
+				$activeSheet->setCellValue($letters['nome_mae'] . $line, $row->nome_mae);
+			}
+			if (!empty($row->nome_pai)) {
+				$activeSheet->setCellValue($letters['nome_pai'] . $line, $row->nome_pai);
+			}
+			if (!empty($row->rg)) {
+				$activeSheet->setCellValue($letters['rg'] . $line, $row->rg);
+			}
+			if (!empty($row->cpf)) {
+				$activeSheet->setCellValue($letters['cpf'] . $line, $row->cpf);
+			}
+			if (!empty($row->sexo) && array_key_exists($row->sexo, $sexos)) {
+				$activeSheet->setCellValue($letters['sexo'] . $line, $sexos[$row->sexo]);
+			}
+			if (!empty($row->pis)) {
+				$activeSheet->setCellValue($letters['pis'] . $line, $row->pis);
+			}
+			if (!empty($row->email)) {
+				$activeSheet->setCellValue($letters['email'] . $line, $row->email);
+			}
+			if (!empty($row->cep)) {
+				$activeSheet->setCellValue($letters['cep'] . $line, $row->cep);
+			}
+			if (!empty($row->endereco)) {
+				$activeSheet->setCellValue($letters['endereco'] . $line, $row->endereco);
+			}
+			if (!empty($row->numero)) {
+				$activeSheet->setCellValue($letters['numero'] . $line, $row->numero);
+				$activeSheet->getStyle($letters['numero'] . $line)->getNumberFormat()
+					->setFormatCode(\PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_NUMBER);
+			}
+			if (!empty($row->complemento)) {
+				$activeSheet->setCellValue($letters['complemento'] . $line, $row->complemento);
+			}
+			if (!empty($row->bairro)) {
+				$activeSheet->setCellValue($letters['bairro'] . $line, $row->bairro);
+			}
+			if (!empty($row->cidade)) {
+				$activeSheet->setCellValue($letters['cidade'] . $line, $row->cidade);
+			}
+			if (!empty($row->estado)) {
+				$activeSheet->setCellValue($letters['estado'] . $line, $row->estado);
+			}
+			if (!empty($row->telefone)) {
+				$activeSheet->setCellValue($letters['telefone'] . $line, $row->telefone . ' ');
+			}
+			if (!empty($row->municipio)) {
+				$activeSheet->setCellValue($letters['municipio'] . $line, $row->municipio);
+			}
+			if (!empty($row->local_trabalho)) {
+				$activeSheet->setCellValue($letters['local_trabalho'] . $line, $row->local_trabalho);
+			}
+			if (!empty($row->matricula)) {
+				$activeSheet->setCellValue($letters['matricula'] . $line, $row->matricula);
+			}
+			if (!empty($row->status)) {
+				$activeSheet->setCellValue($letters['status'] . $line, $row->status);
+			}
+			if (!empty($row->cargo)) {
+				$activeSheet->setCellValue($letters['cargo'] . $line, $row->cargo);
+			}
+			if (!empty($row->funcao)) {
+				$activeSheet->setCellValue($letters['funcao'] . $line, $row->funcao);
+			}
+			if (!empty($row->contrato)) {
+				$activeSheet->setCellValue($letters['contrato'] . $line, $row->contrato);
+			}
+			if (!empty($row->centro_custo)) {
+				$activeSheet->setCellValue($letters['centro_custo'] . $line, $row->centro_custo);
+			}
+			if (!empty($row->depto)) {
+				$activeSheet->setCellValue($letters['depto'] . $line, $row->depto);
+			}
+			if (!empty($row->area)) {
+				$activeSheet->setCellValue($letters['area'] . $line, $row->area);
+			}
+			if (!empty($row->setor)) {
+				$activeSheet->setCellValue($letters['setor'] . $line, $row->setor);
+			}
+			if (!empty($row->data_admissao)) {
+				$activeSheet->setCellValue($letters['data_admissao'] . $line,
+					\PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($row->data_admissao)));
+				$activeSheet->getStyle($letters['data_admissao'] . $line)->getNumberFormat()
+					->setFormatCode(\PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_DATE_DDMMYYYY);
+			}
+			if (!empty($row->data_demissao)) {
+				$activeSheet->setCellValue($letters['data_demissao'] . $line,
+					\PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($row->data_demissao)));
+				$activeSheet->getStyle($letters['data_demissao'] . $line)->getNumberFormat()
+					->setFormatCode(\PhpOffice\PhpSpreadsheet\Style\NumberFormat::FORMAT_DATE_DDMMYYYY);
+			}
+			if (!empty($row->tipo_demissao) && array_key_exists($row->tipo_demissao, $tiposDemissao)) {
+				$activeSheet->setCellValue($letters['tipo_demissao'] . $line, $tiposDemissao[$row->tipo_demissao]);
+			}
+			$line++;
+		}
+
+		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+		header('Content-Disposition: attachment; filename="RhSuite - Funcionários.xlsx"');
+
+		$this->phpspreadsheet->writer->save('php://output');
+	}
+
+	//--------------------------------------------------------------------
+
+	public function ajax_list_aprovados()
+	{
+
+		$rows = $this->db
+			->select('c.nome')
+			->select("DATE_FORMAT(a.data_abertura, '%d/%m/%Y') AS data_abertura", false)
+			->select("DATE_FORMAT(a.data_fechamento, '%d/%m/%Y') AS data_fechamento", false)
+			->select("DATE_FORMAT(a.data_aprovacao, '%d/%m/%Y') AS data_aprovacao", false)
+			->select("DATE_FORMAT(b.data_selecao, '%d/%m/%Y') AS data_selecao", false)
+			->select("DATE_FORMAT(b.data_requisitante, '%d/%m/%Y') AS data_requisitante", false)
+			->select("DATE_FORMAT(b.data_admissao, '%d/%m/%Y') AS data_admissao", false)
+			->select('DATEDIFF(a.data_aprovacao, a.data_abertura) AS total_data_aprovacao', false)
+			->select('DATEDIFF(b.data_selecao, a.data_abertura) AS total_data_selecao', false)
+			->select('DATEDIFF(b.data_requisitante, a.data_abertura) AS total_data_requisitante', false)
+			->select('DATEDIFF(a.data_fechamento, a.data_abertura) AS total_data_fechamento', false)
+			->select('DATEDIFF(b.data_admissao, a.data_abertura) AS total_data_admissao', false)
+			->join('requisicoes_pessoal_candidatos b', 'b.id_requisicao = a.id', 'left')
+			->join('recrutamento_usuarios c', 'c.id = b.id_usuario', 'left')
+			->join('deficiencias d', 'd.id = c.deficiencia', 'left')
+			->where('a.id', $this->input->post('id'))
+			->where('b.aprovado', 1)
+			->get('requisicoes_pessoal a')
+			->result();
+
+		$data = [];
+		$totalDias = [];
+
+		foreach ($rows as $row) {
+			$data[] = [
+				$row->nome,
+				$row->data_abertura,
+				$row->data_aprovacao,
+				$row->data_selecao,
+				$row->data_requisitante,
+				$row->data_fechamento,
+				$row->data_admissao,
+			];
+
+			if (empty($totalDias)) {
+				$totalDias = [
+					$row->total_data_aprovacao,
+					$row->total_data_selecao,
+					$row->total_data_requisitante,
+					$row->total_data_fechamento,
+					$row->total_data_admissao,
+				];
+			}
+		}
+
+		$output = [
+			'draw' => $this->input->post('draw'),
+			'recordsTotal' => 1,
+			'recordsFiltered' => 1,
+			'data' => $data,
+			'total_dias' => $totalDias,
+		];
+
+		echo json_encode($output);
 	}
 }

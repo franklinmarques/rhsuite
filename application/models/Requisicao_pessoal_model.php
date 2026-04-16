@@ -135,8 +135,8 @@ class Requisicao_pessoal_model extends MY_Model
 		'8' => '6. Aprovação',
 		'9' => '7. Envio de documentos e exame médico',
 //		'10' => '10. Contratação/admissão',
-		'11' => 'Faturamento',
-		'12' => 'Processo finalizado',
+//		'11' => 'Faturamento',
+//		'12' => 'Processo finalizado',
 	];
 	public const STATUS = [
 		'A' => 'Ativa',

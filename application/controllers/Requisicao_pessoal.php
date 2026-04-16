@@ -295,9 +295,9 @@ class Requisicao_pessoal extends MY_Controller
 		}
 
 		$filtro = [
-			'deptos' => ['' => 'Todos'],
-			'areas' => ['' => 'Todas'],
-			'setores' => ['' => 'Todos'],
+			'deptos' => ['' => 'selecione...'],
+			'areas' => ['' => 'selecione...'],
+			'setores' => ['' => 'selecione...'],
 			'requisitantes' => ['' => 'selecione...'],
 		];
 
@@ -1167,6 +1167,10 @@ PIS (2)';
 		unset($data1);
 
 		$data['id_empresa'] = $this->session->userdata('empresa');
+
+		if (strlen($data['requisicao_confidencial']) == 0) {
+			exit(json_encode(['erro' => 'O perfil é obrigatório.']));
+		}
 		if (strlen($data['data_abertura']) == 0) {
 			exit(json_encode(['erro' => 'A data de abertura é obrigatória.']));
 		}
@@ -1183,6 +1187,15 @@ PIS (2)';
 			$data['indicador_responsavel'] = null;
 		}
 
+		if (empty($data['id_depto'])) {
+			exit(json_encode(['erro' => 'O departamento é obrigatório.']));
+		}
+		if (empty($data['id_area'])) {
+			exit(json_encode(['erro' => 'A área é obrigatória.']));
+		}
+		if (empty($data['id_setor'])) {
+			exit(json_encode(['erro' => 'O setor é obrigatório.']));
+		}
 		if (empty($data['requisitante_interno'])) {
 			if ($data['tipo_vaga'] == 'I') {
 				exit(json_encode(['erro' => 'O requisitante interno é obrigatório.']));
@@ -1194,6 +1207,9 @@ PIS (2)';
 				exit(json_encode(['erro' => 'O requisitante externo é obrigatório.']));
 			}
 			$data['requisitante_externo'] = null;
+		}
+		if (empty($data['regime_contratacao'])) {
+			exit(json_encode(['erro' => 'O regime de contratação é obrigatório.']));
 		}
 		if (empty($data['id_estado'])) {
 			exit(json_encode(['erro' => 'O estado é obrigatório.']));
@@ -1226,6 +1242,9 @@ PIS (2)';
 		}
 		if (strlen($data['numero_vagas']) == 0) {
 			exit(json_encode(['erro' => 'O número de vagas é obrigatório.']));
+		}
+		if (strlen($data['justificativa_contratacao']) == 0) {
+			exit(json_encode(['erro' => 'A justificativa da contratação é obrigatória.']));
 		}
 		if (isset($data['vagas_deficiente'])) {
 			$data['vagas_deficiente'] = 1;
@@ -1368,6 +1387,50 @@ PIS (2)';
 			$data['valor_participacao_resultados'] = null;
 		}
 
+		if (strlen($data['colaborador_substituto']) == 0) {
+			exit(json_encode(['erro' => 'O(A) colaborador(a) a ser substituído(a) é obrigatório(a).']));
+		}
+		if (strlen($data['local_trabalho']) == 0) {
+			exit(json_encode(['erro' => 'O local de trabalho é obrigatório.']));
+		}
+		if (strlen($data['id_estado']) == 0) {
+			exit(json_encode(['erro' => 'O estado é obrigatório.']));
+		}
+		if (strlen($data['id_municipio']) == 0) {
+			exit(json_encode(['erro' => 'O município é obrigatório.']));
+		}
+		if (strlen($data['horario_trabalho']) == 0) {
+			exit(json_encode(['erro' => 'O horário de trabalho é obrigatório.']));
+		}
+		if (strlen($data['previsao_inicio']) == 0) {
+			exit(json_encode(['erro' => 'A previsão de início é obrigatória.']));
+		}
+		if (strlen($data['remuneracao_mensal']) == 0) {
+			exit(json_encode(['erro' => 'A remuneração mensal é obrigatória.']));
+		}
+
+		if (strlen($data['colaborador_substituto']) == 0) {
+			exit(json_encode(['erro' => 'O(A) colaborador(a) a ser substituído(a) é obrigatório(a).']));
+		}
+		if (strlen($data['local_trabalho']) == 0) {
+			exit(json_encode(['erro' => 'O local de trabalho é obrigatório.']));
+		}
+		if (strlen($data['id_estado']) == 0) {
+			exit(json_encode(['erro' => 'O estado é obrigatório.']));
+		}
+		if (strlen($data['id_municipio']) == 0) {
+			exit(json_encode(['erro' => 'O município é obrigatório.']));
+		}
+		if (strlen($data['horario_trabalho']) == 0) {
+			exit(json_encode(['erro' => 'O horário de trabalho é obrigatório.']));
+		}
+		if (strlen($data['previsao_inicio']) == 0) {
+			exit(json_encode(['erro' => 'A previsão de início é obrigatória.']));
+		}
+		if (strlen($data['remuneracao_mensal']) == 0) {
+			exit(json_encode(['erro' => 'A remuneração mensal é obrigatória.']));
+		}
+
 		if ($data['id_depto'] == '5' and $data['possui_indicacao']) { # Cuidadores
 			if (!empty($data['data_nascimento'])) {
 				$data['data_nascimento'] = date('Y-m-d', strtotime(str_replace('/', '-', $data['data_nascimento'])));
@@ -1479,6 +1542,10 @@ PIS (2)';
 
 		$id = $data['id'];
 		unset($data['id']);
+
+		if (strlen($data['requisicao_confidencial']) == 0) {
+			exit(json_encode(['erro' => 'O perfil é obrigatório.']));
+		}
 		if (strlen($data['data_abertura']) == 0) {
 			exit(json_encode(['erro' => 'A data de abertura é obrigatória.']));
 		}
@@ -1495,6 +1562,15 @@ PIS (2)';
 			$data['indicador_responsavel'] = null;
 		}
 
+		if (empty($data['id_depto'])) {
+			exit(json_encode(['erro' => 'O departamento é obrigatório.']));
+		}
+		if (empty($data['id_area'])) {
+			exit(json_encode(['erro' => 'A área é obrigatória.']));
+		}
+		if (empty($data['id_setor'])) {
+			exit(json_encode(['erro' => 'O setor é obrigatório.']));
+		}
 		if (empty($data['requisitante_interno'])) {
 			if ($data['tipo_vaga'] == 'I') {
 				exit(json_encode(['erro' => 'O requisitante interno é obrigatório.']));
@@ -1506,6 +1582,9 @@ PIS (2)';
 				exit(json_encode(['erro' => 'O requisitante externo é obrigatório.']));
 			}
 			$data['requisitante_externo'] = null;
+		}
+		if (empty($data['regime_contratacao'])) {
+			exit(json_encode(['erro' => 'O regime de contratação é obrigatório.']));
 		}
 		if (empty($data['id_estado'])) {
 			exit(json_encode(['erro' => 'O estado é obrigatório.']));
@@ -1524,17 +1603,26 @@ PIS (2)';
 		if (strlen($data['cargo_externo']) == 0) {
 			$data['cargo_externo'] = null;
 		}
+		if ($data['tipo_vaga'] == 'I' and is_null($data['id_cargo']) or $data['tipo_vaga'] == 'E' and is_null($data['cargo_externo'])) {
+			exit(json_encode(['erro' => 'O cargo é obrigatório.']));
+		}
 		if (empty($data['id_funcao'])) {
 			$data['id_funcao'] = null;
 		}
 		if (strlen($data['funcao_externa']) == 0) {
 			$data['funcao_externa'] = null;
 		}
+		if ($data['tipo_vaga'] == 'I' and is_null($data['id_funcao']) or $data['tipo_vaga'] == 'E' and is_null($data['funcao_externa'])) {
+			exit(json_encode(['erro' => 'A função é obrigatório.']));
+		}
 //		if (strlen($data['cargo_funcao_alternativo']) == 0) {
 //			$data['cargo_funcao_alternativo'] = null;
 //		}
 		if (strlen($data['numero_vagas']) == 0) {
 			exit(json_encode(['erro' => 'O número de vagas é obrigatório.']));
+		}
+		if (strlen($data['justificativa_contratacao']) == 0) {
+			exit(json_encode(['erro' => 'A justificativa da contratação é obrigatória.']));
 		}
 		if (isset($data['vagas_deficiente'])) {
 			$data['vagas_deficiente'] = 1;
